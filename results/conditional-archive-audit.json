@@ -1,0 +1,29 @@
+{
+  "scope": "Archived shard status for the conditional direct-transport evaluation. Counts measure scheduler tasks and policy episodes, not complete policy comparisons, unique exogenous paths or measured effects.",
+  "manifest_sha256": "3a1e054a61eb1447ca7548acea221d35f79e86f5ef1091db526995457601b2f8",
+  "partial_counts": {
+    "completed_tasks": 439,
+    "expected_tasks": 1875,
+    "reported_policy_episodes": 168576
+  },
+  "shards": [
+    {
+      "source_status_sha256": "5380f30e279d28e1a87011cd8511b65a83738586592a2e76469c69f2cadb9478",
+      "host_role": "primary",
+      "completed_tasks": 229,
+      "expected_tasks": 1518,
+      "reported_policy_episodes": 87936,
+      "manifest_sha256": "3a1e054a61eb1447ca7548acea221d35f79e86f5ef1091db526995457601b2f8",
+      "schedule_sha256": "252a0336717138571c81d83c961b90178dd3dc3bdf694de0e4fcd2c13205e07d"
+    },
+    {
+      "source_status_sha256": "111eaa98a7221be17cfa2030caf43c3f223eed603ffcbd13fdfa92390a5938b1",
+      "host_role": "secondary",
+      "completed_tasks": 210,
+      "expected_tasks": 357,
+      "reported_policy_episodes": 80640,
+      "manifest_sha256": "3a1e054a61eb1447ca7548acea221d35f79e86f5ef1091db526995457601b2f8",
+      "schedule_sha256": "0ce053cc6175ab6e91f0885c2198a2f82170189346734f7bcb74745911c271d4"
+    }
+  ]
+}

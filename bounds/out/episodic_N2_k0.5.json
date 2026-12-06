@@ -1,0 +1,29 @@
+{
+ "N": 2,
+ "kfrac": 0.5,
+ "lam_src": "lagr_N2_k0.5.json",
+ "ladder": [
+  {
+   "factor": 1.0,
+   "free_start": 945.6679741419439,
+   "start30": 914.9013662787208,
+   "argmax_at_grid_top_any": true,
+   "wall_s": 0.4
+  },
+  {
+   "factor": 2.0,
+   "free_start": 978.2771643879738,
+   "start30": 914.9016595243188,
+   "argmax_at_grid_top_any": true,
+   "wall_s": 0.9
+  },
+  {
+   "factor": 4.0,
+   "free_start": 1043.4927034492869,
+   "start30": 914.9016595243188,
+   "argmax_at_grid_top_any": true,
+   "wall_s": 2.4
+  }
+ ],
+ "finished": true
+}

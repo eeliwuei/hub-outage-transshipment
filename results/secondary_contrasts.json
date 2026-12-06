@@ -1,0 +1,133 @@
+{
+  "scope": "Retrospective use of the archived 20,000 paired episodes per cell. Intervals condition on fitted policies; no new paths or policy selection.",
+  "panel": [
+    {
+      "cell": "N10_full",
+      "strict": "B6",
+      "profit_components": {
+        "rev": 116.94123,
+        "order": 94.96861730769233,
+        "hold": -77.27071442307692,
+        "pen": 116.94123,
+        "trans": -61.40290866869783
+      },
+      "mean_excess_over_5pct": -31.31847489503615,
+      "conditional_ci95": [
+        -34.079606794354945,
+        -28.557342995717356
+      ]
+    },
+    {
+      "cell": "N10_hidden",
+      "strict": "B6-belief",
+      "profit_components": {
+        "rev": 229.42509499999997,
+        "order": 272.1888192307692,
+        "hold": -351.48115115384616,
+        "pen": 229.42509499999997,
+        "trans": -20.96589841653639
+      },
+      "mean_excess_over_5pct": 169.94014373967056,
+      "conditional_ci95": [
+        165.21367839472887,
+        174.66660908461225
+      ]
+    },
+    {
+      "cell": "N20_full",
+      "strict": "B6",
+      "profit_components": {
+        "rev": 124.853085,
+        "order": 149.76010192307692,
+        "hold": -3.122794423076923,
+        "pen": 124.85308500000001,
+        "trans": -103.96156538827171
+      },
+      "mean_excess_over_5pct": -184.2339923744458,
+      "conditional_ci95": [
+        -187.38969809070278,
+        -181.0782866581888
+      ]
+    },
+    {
+      "cell": "N20_hidden",
+      "strict": "B6-belief",
+      "profit_components": {
+        "rev": 181.338155,
+        "order": 464.6250192307693,
+        "hold": -246.53262634615385,
+        "pen": 181.338155,
+        "trans": -56.26728346031306
+      },
+      "mean_excess_over_5pct": 96.56839768340245,
+      "conditional_ci95": [
+        92.80980464738853,
+        100.32699071941637
+      ]
+    },
+    {
+      "cell": "N50_full",
+      "strict": "B6",
+      "profit_components": {
+        "rev": 165.22065499999997,
+        "order": 408.1370769230769,
+        "hold": 181.19256538461536,
+        "pen": 165.220655,
+        "trans": -256.6740069832582
+      },
+      "mean_excess_over_5pct": -517.4194035423677,
+      "conditional_ci95": [
+        -521.7274264865521,
+        -513.1113805981834
+      ]
+    },
+    {
+      "cell": "N50_hidden",
+      "strict": "B6-belief",
+      "profit_components": {
+        "rev": 355.26841500000006,
+        "order": 948.544028846154,
+        "hold": -387.3615401923077,
+        "pen": 355.268415,
+        "trans": -131.9870620044844
+      },
+      "mean_excess_over_5pct": 65.98427090336901,
+      "conditional_ci95": [
+        58.661114334514856,
+        73.30742747222315
+      ]
+    }
+  ],
+  "hidden_minus_full": [
+    {
+      "size": 10,
+      "gain_difference_pp": 5.211044900108975,
+      "paired_delta_method_se": 0.052441612619346996,
+      "three_comparison_bonferroni_95": [
+        5.085500738828351,
+        5.336589061389599
+      ],
+      "demand_total_agreement_across_four_arrays": 20000
+    },
+    {
+      "size": 20,
+      "gain_difference_pp": 3.061042277803172,
+      "paired_delta_method_se": 0.013565048683588425,
+      "three_comparison_bonferroni_95": [
+        3.028567825271107,
+        3.0935167303352373
+      ],
+      "demand_total_agreement_across_four_arrays": 20000
+    },
+    {
+      "size": 50,
+      "gain_difference_pp": 2.4987575786476146,
+      "paired_delta_method_se": 0.010809872896210332,
+      "three_comparison_bonferroni_95": [
+        2.4728789612954816,
+        2.5246361959997476
+      ],
+      "demand_total_agreement_across_four_arrays": 20000
+    }
+  ]
+}

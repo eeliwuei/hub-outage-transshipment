@@ -1,0 +1,259 @@
+{
+  "scope": "Fixed archived D2P orders. Each direct transport fit received the same counted simulation periods as its cell-specific archived construction budget. Upstream value tables and development pilots excluded. No independent test outcomes.",
+  "completed_train_periods": 1628839680,
+  "maximum_extra_interrupted_periods": 0,
+  "cells": {
+    "N10_full": [
+      {
+        "seed": 4100,
+        "train_periods": 121536480,
+        "train_episodes": 1012804,
+        "model_sha256": "4daa79f2dc83a6a30679ea005544aea84f835c573baeb75c57486a9284e77324",
+        "receipt_sha256": "b8998bb55f36dac810c711d2be4c1f7e83e620a6bb4381a7e1ace636bf8c53b9",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 121536480,
+        "train_episodes": 1012804,
+        "model_sha256": "637539f61c7fa0e51806674edd8cd0e266a6e751448e10348b0c9f7c25004286",
+        "receipt_sha256": "b0bb5e92b2568340322317b75438c42b3c6ed7207eceb29c5258d8b3ae2ad85f",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 121536480,
+        "train_episodes": 1012804,
+        "model_sha256": "6847fc27086559b2c5292d4a1d9b39a6e6f17733bf15c376c82b89acab91469b",
+        "receipt_sha256": "1f03f8c9f1dcdb5eeef2e5e9c48dddf731e8262d7d889eb16a894785da348655",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 121536480,
+        "train_episodes": 1012804,
+        "model_sha256": "3122cb7acaa3b9466ae3b329073511fb3ffbbbc88a60e811b7f39f916f4916fb",
+        "receipt_sha256": "b34e02ea6893bed788178644558d2ad9991ded1f9b0a1c29cfea70316b26783d",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 121536480,
+        "train_episodes": 1012804,
+        "model_sha256": "1e6abb7d479034eb1e7dd9b073c9a6936d2ee663edf67149d6e7786c189cc2e4",
+        "receipt_sha256": "65ac2fd547a830a25b4fa22a4fcab4ba48430dcd9546e0bdfe1307f083897f35",
+        "possible_extra_interrupted_periods": 0
+      }
+    ],
+    "N10_hidden": [
+      {
+        "seed": 4100,
+        "train_periods": 91927680,
+        "train_episodes": 766064,
+        "model_sha256": "8d0694694ad509d09900f91c810f3cf30f0ccec5ae3ff1ae8f458fb4018a8915",
+        "receipt_sha256": "38e3b8081bba98bfee393d53934dc60f8319e6756f210c6bdf656f1bac261f5a",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 91927680,
+        "train_episodes": 766064,
+        "model_sha256": "bedbb17bbdb3d690236f559cf4a6e8270b9839abb8a91d67c05c1ede44b7989e",
+        "receipt_sha256": "f8bcbe610ad0f28e0974ca2952dcdf45af2533689777b0860637aa9821cdd510",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 91927680,
+        "train_episodes": 766064,
+        "model_sha256": "297d11526550a1cb43879481bc9f5d86defba5591c8dc87a38557022ba98a683",
+        "receipt_sha256": "60948f791938f5fce7c98875445d29b00b37e3be6cb2b86768d2dce93795380f",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 91927680,
+        "train_episodes": 766064,
+        "model_sha256": "3f961c656712746e1cb67b0373f6034c81f79b13aff7d99c8c0d03592d30a261",
+        "receipt_sha256": "bf79871caf0036195b86deea4f263e9a215c8f7b9d5bcb3d5c2a13edf019fedb",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 91927680,
+        "train_episodes": 766064,
+        "model_sha256": "9bd7104d78c51f9fdccc0a1778705d93bb6c133c5b8682bf87c7b2ac10ad69bc",
+        "receipt_sha256": "27ea8002fbe6fd5312c802843ea621e3b83bc157767f70c13d3f2f86bada5f83",
+        "possible_extra_interrupted_periods": 0
+      }
+    ],
+    "N20_full": [
+      {
+        "seed": 4100,
+        "train_periods": 50943360,
+        "train_episodes": 424528,
+        "model_sha256": "1a38cba23104bb8c4adbc99296697324dc9d8cb86342fed215271c9c8933b47f",
+        "receipt_sha256": "2aa8ec12a384175f35209c0bf55eb81daa276282c151517892a9c9eebc33365a",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 50943360,
+        "train_episodes": 424528,
+        "model_sha256": "c9f18ba2a0ea5882631d96ec6d6ee25975cbfba4cb848550f7f9ea78e0d54581",
+        "receipt_sha256": "5b35a0be116639acb2a45a5c490185e21bb968b32fa6e8397cdeea00b33e5a21",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 50943360,
+        "train_episodes": 424528,
+        "model_sha256": "9ec5a638dd5814a2c6972cc22e4cd851d24fafff727aa70c4e4040b54e2f3a5e",
+        "receipt_sha256": "776f0f1751df5f470603b5c2415b29648d757ac94103d694ae47548ace28093d",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 50943360,
+        "train_episodes": 424528,
+        "model_sha256": "73738c84c761770f3ceedf0c91e2697ef3bda6375a54d17c5152296a0a701050",
+        "receipt_sha256": "23fe2b97611bfd045508c75048a7e71e37b75f1ec7c67bcff554be991da935d6",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 50943360,
+        "train_episodes": 424528,
+        "model_sha256": "648ba491160461c086258052ffe579759bcbd812cfea97f6a589056d635b9763",
+        "receipt_sha256": "96c9ba732c26db4437cfdeee1e78c15f9d3c3e0ef7125d1c46b72bc19f53b461",
+        "possible_extra_interrupted_periods": 0
+      }
+    ],
+    "N20_hidden": [
+      {
+        "seed": 4100,
+        "train_periods": 40872000,
+        "train_episodes": 340600,
+        "model_sha256": "d23c28df5e2a9e8cb58d1998c9e3c37f3f94a444f71d4ceb7b036526402807dc",
+        "receipt_sha256": "0f20366f4be0346b49329ae8b7326d00cfea79e08668b3173fef261c7a79aa21",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 40872000,
+        "train_episodes": 340600,
+        "model_sha256": "9d8315bb2b9f4a7e8f61344d9d7682743fc3c4ea610127dc3fc62beb89087da9",
+        "receipt_sha256": "c73eb17cff63e2c52cb0ce5f8d2d17d4e1cce4fed059cea78c839e5426af5f42",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 40872000,
+        "train_episodes": 340600,
+        "model_sha256": "b87b5e04069c93134a7659cf8240899a5dfc77bee51f20636ea93f6369600333",
+        "receipt_sha256": "18324939bc0e87ba596f78ddbb0a8ef5a51bbf2c0b4a942afecc160b06ed2517",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 40872000,
+        "train_episodes": 340600,
+        "model_sha256": "67315d1a411170fd25dd8ca5dfa440a330e0735549210999bf9419360dbe6a55",
+        "receipt_sha256": "3ce35ef46c7517bb7d313b9b17d544a5ec6151bcbeabb53ea4a7b08ac89b2aa5",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 40872000,
+        "train_episodes": 340600,
+        "model_sha256": "cb12f04ee4b07378ab4c1b5c1a3b4a017d72033ec2c4bde82c0a33bd7cb02ace",
+        "receipt_sha256": "258e810ba03a2abede64162a2730596d727b919fb7cf48d5a34d3703901acc09",
+        "possible_extra_interrupted_periods": 0
+      }
+    ],
+    "N50_full": [
+      {
+        "seed": 4100,
+        "train_periods": 12729600,
+        "train_episodes": 106080,
+        "model_sha256": "3d6b7d7df4020cd4c003ed006104e84f6c2e0616c969fcd4d9d60fb8a7c76405",
+        "receipt_sha256": "5e47686e97c7fb472071c85a37f7fe129068be6c098b60ccb37f702faba3c7f6",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 12729600,
+        "train_episodes": 106080,
+        "model_sha256": "0944b01a8e98e6f1628903a0db9904a0d1324c42ce927cedb7b444b75fd7c9d7",
+        "receipt_sha256": "d4c50c78128e2783673a0f313a5fc153c464fa7116b6108c0621cdce5ffb41f2",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 12729600,
+        "train_episodes": 106080,
+        "model_sha256": "f0ded2d9a62e04033281743c78d00c57a27246d899b32a4af3cc23190eedd0a5",
+        "receipt_sha256": "7b1560de530abc790c8fd49db2ef962007e6f8c7b19db1eebeee64186ccc43a0",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 12729600,
+        "train_episodes": 106080,
+        "model_sha256": "67ecd0d59f4f6ddedc890eda84f9b5727ac8f3d3b11a57365b41013bb3168f0c",
+        "receipt_sha256": "eca9d54fa3bb0844391ec34ae394a79c4ad9804f666c2e19f13990f4feff6d0c",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 12729600,
+        "train_episodes": 106080,
+        "model_sha256": "dc759044ffbd6eefebb01501a3d9e3c1d7fbc931c2b7d168c7d7d52264e7268b",
+        "receipt_sha256": "1b5dcb8f9033b9369ae61aec8c461f6e529a859f95d5ec0b13be391bd67c5dc6",
+        "possible_extra_interrupted_periods": 0
+      }
+    ],
+    "N50_hidden": [
+      {
+        "seed": 4100,
+        "train_periods": 7758816,
+        "train_episodes": 64657,
+        "model_sha256": "0f5704192c7cfe9b5ca54e3017383450a88575250311c09642cd67f2c1dfd660",
+        "receipt_sha256": "541979cf442e50c0aedae656e6ef0e77bbb0d241ff3d2d0df45572aa3f22d72a",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4101,
+        "train_periods": 7758816,
+        "train_episodes": 64657,
+        "model_sha256": "8f43ea0438ec403b62a6135bfd07983e6fe86eef394cd0e5695a53ac49fa10d0",
+        "receipt_sha256": "f465aa8e89c2590fc3690cf26d66cad25cb6225a4201ffdfc5b7d7989884a7e8",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4102,
+        "train_periods": 7758816,
+        "train_episodes": 64657,
+        "model_sha256": "c00791bc74689b98b42c8238c899c03f455f573b4f0630a891702755c95276c2",
+        "receipt_sha256": "89deaec6fc500c3e701d92e807720268580a990461f5d6fc950de3a7267ff3e3",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4103,
+        "train_periods": 7758816,
+        "train_episodes": 64657,
+        "model_sha256": "389ef256ff053c4c2b7f2cf336507bb3c5b02e8c1cf74724c0bb3dd96edabfe8",
+        "receipt_sha256": "3e01b47f0e73ec990a3ac85986e9ecd7b5517cd2228b7bd75a6e6990b9955e00",
+        "possible_extra_interrupted_periods": 0
+      },
+      {
+        "seed": 4104,
+        "train_periods": 7758816,
+        "train_episodes": 64657,
+        "model_sha256": "ae7ceea9c62f347d9b01c49d19389bc796082ca4611c172b8aaae8e3a4cbc695",
+        "receipt_sha256": "b6d41f28c68920447de6ac3f617a95518a88630c30b9138fcab187e12011b4e8",
+        "possible_extra_interrupted_periods": 0
+      }
+    ]
+  }
+}

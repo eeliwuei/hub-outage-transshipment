@@ -1,0 +1,34 @@
+{
+ "N2_k0.0": {
+  "used": [
+   14.875000000000002,
+   18.375,
+   23.624999999999996
+  ],
+  "source": "empirical b/mu_net of N=10,20 (mean) x mu_net; M1 rejected, no brute force at this N"
+ },
+ "N10_k0.0": {
+  "used": [
+   93.34396958895559,
+   124.45862611860743,
+   93.34396958895556
+  ],
+  "source": "empirical brute force (train), M1 rejected"
+ },
+ "N20_k0.0": {
+  "used": [
+   154.87816990185576,
+   174.23794113958772,
+   348.47588227917544
+  ],
+  "source": "empirical brute force (train), M1 rejected"
+ },
+ "N50_k0.0": {
+  "used": [
+   391.444616278633,
+   483.54923187360544,
+   621.706155266064
+  ],
+  "source": "empirical b/mu_net of N=10,20 (mean) x mu_net; M1 rejected, no brute force at this N"
+ }
+}

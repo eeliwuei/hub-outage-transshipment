@@ -1,0 +1,168 @@
+{
+  "scope": "Retrospective criterion (b) only, with unchanged historical test3 D2P means. No prospective result.",
+  "historical_test3_sha256": "31e4d723a1d86c916a917fde435a609315de778fe2d651ee98af030d14ba5e98",
+  "threshold_gap_pct": 5.0,
+  "required_cells": 4,
+  "total_cells": 6,
+  "view": "complete",
+  "method_counts": {
+    "archived": {
+      "full_only_gap": 3,
+      "HB1_gap": 5
+    },
+    "corrected_historical_formula_nominal": {
+      "full_only_gap": 3,
+      "HB1_gap": 5
+    },
+    "corrected_plain_student_nominal": {
+      "full_only_gap": 3,
+      "HB1_gap": 5
+    }
+  },
+  "cells": [
+    {
+      "cell": "N10_full",
+      "test3_policy_mean": 4620.096036434988,
+      "test3_policy_se": 5.972326958391791,
+      "archived": {
+        "full_only_gap": 4.296688411165417,
+        "HB1_gap": 4.296688411165417
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 4827.494341316792,
+        "HB1_upper": 4827.494341316792,
+        "full_only_gap": 4.296189497453307,
+        "HB1_gap": 4.296189497453307
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 4827.679268945737,
+        "HB1_upper": 4827.679268945737,
+        "full_only_gap": 4.299855498811567,
+        "HB1_gap": 4.299855498811567
+      },
+      "unique_paths_full": 160,
+      "unique_paths_HB1": 160,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    },
+    {
+      "cell": "N10_hidden",
+      "test3_policy_mean": 4131.628278074705,
+      "test3_policy_se": 7.801726684181521,
+      "archived": {
+        "full_only_gap": 14.415088918598574,
+        "HB1_gap": 7.32149743686179
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 4827.494341316792,
+        "HB1_upper": 4464.50306292693,
+        "full_only_gap": 14.414642753413897,
+        "HB1_gap": 7.4560321755943075
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 4827.679268945737,
+        "HB1_upper": 4464.962257719952,
+        "full_only_gap": 14.41792116034739,
+        "HB1_gap": 7.465549771868951
+      },
+      "unique_paths_full": 160,
+      "unique_paths_HB1": 80,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    },
+    {
+      "cell": "N20_full",
+      "test3_policy_mean": 9824.700001835197,
+      "test3_policy_se": 4.8277313618592155,
+      "archived": {
+        "full_only_gap": 2.388236282607492,
+        "HB1_gap": 2.388236282607492
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 10065.075725985791,
+        "HB1_upper": 10065.075725985791,
+        "full_only_gap": 2.3882157541050275,
+        "HB1_gap": 2.3882157541050275
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 10067.157766235046,
+        "HB1_upper": 10067.157766235046,
+        "full_only_gap": 2.408403345113408,
+        "HB1_gap": 2.408403345113408
+      },
+      "unique_paths_full": 32,
+      "unique_paths_HB1": 32,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    },
+    {
+      "cell": "N20_hidden",
+      "test3_policy_mean": 9083.161854242291,
+      "test3_policy_se": 7.727314236271772,
+      "archived": {
+        "full_only_gap": 9.755672075736133,
+        "HB1_gap": 3.988197096494017
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 10065.075725985791,
+        "HB1_upper": 9460.469462909874,
+        "full_only_gap": 9.75565309666192,
+        "HB1_gap": 3.988254601389829
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 10067.157766235046,
+        "HB1_upper": 9461.32439476873,
+        "full_only_gap": 9.774316990372878,
+        "HB1_gap": 3.996930289543066
+      },
+      "unique_paths_full": 32,
+      "unique_paths_HB1": 48,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    },
+    {
+      "cell": "N50_full",
+      "test3_policy_mean": 24273.423922660448,
+      "test3_policy_se": 5.506283645516448,
+      "archived": {
+        "full_only_gap": 1.8567905831208154,
+        "HB1_gap": 1.8567905831208154
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 24732.646845395375,
+        "HB1_upper": 24732.646845395375,
+        "full_only_gap": 1.8567479882179438,
+        "HB1_gap": 1.8567479882179438
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 24736.169784173737,
+        "HB1_upper": 24736.169784173737,
+        "full_only_gap": 1.870725603643597,
+        "HB1_gap": 1.870725603643597
+      },
+      "unique_paths_full": 16,
+      "unique_paths_HB1": 16,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    },
+    {
+      "cell": "N50_hidden",
+      "test3_policy_mean": 22614.691971569202,
+      "test3_policy_se": 11.028814882836025,
+      "archived": {
+        "full_only_gap": 8.563437233428816,
+        "HB1_gap": 3.4113302627558184
+      },
+      "corrected_historical_formula_nominal": {
+        "full_only_upper": 24732.646845395375,
+        "HB1_upper": 23413.400284388812,
+        "full_only_gap": 8.563397549261841,
+        "HB1_gap": 3.4113298500780265
+      },
+      "corrected_plain_student_nominal": {
+        "full_only_upper": 24736.169784173737,
+        "HB1_upper": 23406.26827989579,
+        "full_only_gap": 8.576420000002837,
+        "HB1_gap": 3.381898809587225
+      },
+      "unique_paths_full": 16,
+      "unique_paths_HB1": 16,
+      "what_remains_nominal": "IR sampling coverage and historical episodic policy means. Table charge assumes ordinary binary64 CPU reductions."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+numpy
+scipy
+torch
+matplotlib
+cma
+# optional: only policy3/lpcheck.py (LP check of the transport step)
+# highspy

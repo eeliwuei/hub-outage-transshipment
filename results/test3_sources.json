@@ -1,0 +1,167 @@
+{
+  "scope": "Original test3 NPZ files for the D2P planner, original heuristic comparator, and tuned comparator in six conditions. Source files are unchanged. Scalar metadata below are transcribed from their publication-archive policy summaries.",
+  "files": {
+    "N10_full_B5.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "540f900655c48b3145ac0c86fd6599f2df7748087cebd75ee8239aefb299a562",
+      "npz_sha256": "a6b0b0b0aa6c58639e1b83d15b2ae1a91d44a56b4c65e36e41ea2bfb9e5ab2e7"
+    },
+    "N10_full_B6.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "596f9bf1f68e72ecfdc82020c6fce05011ef2399d61fb65b0b5724cb10ca7e4b",
+      "npz_sha256": "d481db3e68362ba9712ca8dfa8c19143e4c003f172eff0b26f318d3148b0e260"
+    },
+    "N10_full_policy3.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "dac541e322e13864d225d7931051c7f5dd041effc187cd8c667449c17e48012e",
+      "npz_sha256": "68fbbb1319fb2cbfe2f2c94c5d8f7e31f4ddb6b04b5002cf433988d99536bccd"
+    },
+    "N10_hidden_B4-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "e4794623dd7e160a88a8f925c144a06e91e2846cbb020b5f3b1386b36d5b1bf1",
+      "npz_sha256": "b4ec75b0027caad6a3cee1c9a6948537bcfdb0f8e3ad2a50fe3e31d33ef872ed"
+    },
+    "N10_hidden_B6-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "8a511211f7243be2f869a2d5a1f477c0779ad5a443e5313e3390a5ec14df8080",
+      "npz_sha256": "ccc80379b1803fb0d791ae12b2d43abfc2a2681661765c12e84b20650caef76f"
+    },
+    "N10_hidden_policy3.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 10,
+      "episodes": 20000,
+      "mean_network_demand": 414.8620870620248,
+      "policy_summary_sha256": "9bc9a4b9f081c67fde78ff52f0321353ae80686fe74ae77b2d5f45c3768da538",
+      "npz_sha256": "d797c2342c9094d964323a3c3f9d97a0ff82539b8a5e875a8fd80f83f23ae813"
+    },
+    "N20_full_B5.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "0c58498d8af589d9ebaa4c629d8e1ca05850756924e5a8878db70be47cf5594a",
+      "npz_sha256": "8552fa7922cc22138da2cd16d8002840b02b26e69cb665a2e830aedcdcd8681f"
+    },
+    "N20_full_B6.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "3a94d289c2f0ef7b223c726a354232f0efcb6caf8f28333f9843e1b837eb4158",
+      "npz_sha256": "e0687d53ce478793f727c9f99dbcbb7fc68b19589a53ac02c13f720638fcdab0"
+    },
+    "N20_full_policy3.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "6ff99778ebeec8fe984bf0b1fd5e4ee8f912205bd8c9f1cccb64194211385c7b",
+      "npz_sha256": "c099767e52871d32ad1bd1f350a1a4a9d11ca3e54780626c49cfd39348daf48e"
+    },
+    "N20_hidden_B5-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "ef2abc04e99328ddfbd1021a7c004aa0c81fae5752ddbed5039ccbc5cb75da90",
+      "npz_sha256": "1c34366e5aa099b098ae93a90e92fbef17a41a2890dcc2dd047691c66c7b5d6c"
+    },
+    "N20_hidden_B6-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "968194a6d5c2c789859a3683a14e61727ee6250f8bed7f0d033ca1f4a2247c19",
+      "npz_sha256": "d7902e5b6fd0f2d419849f60836b76994654840fd28d7944080b1f7114aecf00"
+    },
+    "N20_hidden_policy3.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 20,
+      "episodes": 20000,
+      "mean_network_demand": 774.3908495092787,
+      "policy_summary_sha256": "243f4d17a2d1009945fb953798a64e7825ab75aa33ae5274c11f23956935977c",
+      "npz_sha256": "9993f8953e60b5e94b432474f374af6f28e484dd35636c67537a210e62457b09"
+    },
+    "N50_full_B5.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "622cc77621213cdb3475e70a34450b53f8459a543dc7f11ec93ab35ead69d792",
+      "npz_sha256": "1a2fd44d4e5cb673a936c37ed0e5d3c01a60ac1086a20dfb907c40df74e56e3c"
+    },
+    "N50_full_B6.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "5db26f0d1bb3f0b760ad35a93c23fec08abc984b002e5f433b1685c7c9eae93a",
+      "npz_sha256": "994401610098bfdeafe33f7ba0d1615c449cfa2efe9c95888ab1fb3892da6de3"
+    },
+    "N50_full_policy3.npz": {
+      "split": "test3",
+      "observed_information": "full",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "66e9f1bc20e9430c4c1e4595bb3543b368505d3379129487b7e6ce7674416976",
+      "npz_sha256": "fcb9246ea6ec99e5e319d2fe4ee4c1fba7aa806be586f8a15298857b7807236f"
+    },
+    "N50_hidden_B5-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "66cdbb42cb5944a8d3445baa8547644429618ab6285d8d1a2020272ab0f5e2e8",
+      "npz_sha256": "6cf0a4de600dcdea5add9e7c48a68373c7c062bb0a8860b59dc05402756dd4c8"
+    },
+    "N50_hidden_B6-belief.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "68ddac138562e1f8d254e4d95764e3f9027a5d19e233b9120c9ef932bcba7f01",
+      "npz_sha256": "e0db4445663b9e4bcb8a4c41355c457afeef44be11c92e585b40e0e8a3cbd641"
+    },
+    "N50_hidden_policy3.npz": {
+      "split": "test3",
+      "observed_information": "hidden",
+      "network_size": 50,
+      "episodes": 20000,
+      "mean_network_demand": 1842.0923118994492,
+      "policy_summary_sha256": "42f57fc07e75b80723d77ca971fa6b5cff8a9e2f39bccc61fcae45a49dc0fa23",
+      "npz_sha256": "e1fb54d632adb90b9ef80ba56db50e50e2e5f71653623a0056fc66395c956cd8"
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "scope": "Lossless two-column extracts of archived per-episode data. Each export preserves the original reward and windows values, dtypes, shapes and row order. Original and export hashes refer to different NPZ files. Original JSON summary means, standard errors and CVaRs are provided as independent cross-checks.",
+  "archived_analysis_script_sha256": "078cbf76442a1437ba40780ba5d02a7bfd7c8488c41a8cda034ccfef5a593572",
+  "files": {
+    "N10_full_shdpo2_s0.npz": {
+      "source_npz_sha256": "a4d373ddad351356031472f9b5b698ccda6e3534cf59a69c5cfa80c69cbc4cbc",
+      "source_summary_sha256": "f5c4a8fbecdbdbba56a0898eee6293f3ee6ecb7d11ea89a5b867d5ff883837e9",
+      "source_reward_mean": 4493.399418171506,
+      "source_reward_se": 6.700634840688877,
+      "source_window_cvar95": 10.832990678987986,
+      "export_npz_sha256": "f2fa5a40e93cddf0684452f683b7836063dc6c340d972e2956c1394453259be8"
+    },
+    "N10_full_shdpo2_s1.npz": {
+      "source_npz_sha256": "b1e43433dc59329d0e59fc8b852a8ea2bee9ed1c2c0ccdd970787f512278325c",
+      "source_summary_sha256": "323680f78a7c78d061f186f0c7e2d47822b8d8c89b65c9b2257b3858debd7a77",
+      "source_reward_mean": 4498.024849318102,
+      "source_reward_se": 6.73670057025114,
+      "source_window_cvar95": 10.870638652990522,
+      "export_npz_sha256": "776e1deaa85f5680928b54f3d6bfc550c7cd464cfed40753de16c44a038a76fe"
+    },
+    "N10_full_shdpo2_s2.npz": {
+      "source_npz_sha256": "fc4cdc05ec213dd2fe6c9885da307d9be2e36dac154361c72070496495f790b0",
+      "source_summary_sha256": "43ab1b5db1c96bddab364c377778016588a4fe8e4251fa4e11a3ee249560d188",
+      "source_reward_mean": 4507.5713111164005,
+      "source_reward_se": 6.498962790297944,
+      "source_window_cvar95": 10.401956979738243,
+      "export_npz_sha256": "272bb5b1acb9bfb08f7b678619ccd665b6279366fe24c3e7a14dae81348a0337"
+    },
+    "N10_full_shdpo2_s3.npz": {
+      "source_npz_sha256": "798cc38a8c2983b472e7d9cf48164b5f5c5706b1fe38ca8cf7df64b962fd80d5",
+      "source_summary_sha256": "dc32843ee00d0ce7d824af2aee9822e48971819457c3c61e0b78f4ac77a3d0de",
+      "source_reward_mean": 4501.4232147559,
+      "source_reward_se": 6.490029315841147,
+      "source_window_cvar95": 10.38320293197269,
+      "export_npz_sha256": "50f2fd85b6c9d9e31ce45d3d8b3bd84112b81b04b630d8d430437f2d7004cf00"
+    },
+    "N10_full_shdpo2_s4.npz": {
+      "source_npz_sha256": "8f585ef5c1cc57605b54ed3e51d3d5036baf48aabd81140d597fe99b7379e0fc",
+      "source_summary_sha256": "4dbbfa08ef0222b16e8ebde961870f7bb7765a46ba207bbea07859a330a0c288",
+      "source_reward_mean": 4502.637999195694,
+      "source_reward_se": 6.613527227778248,
+      "source_window_cvar95": 10.673736479555537,
+      "export_npz_sha256": "8caa639d18a269a16ceddb2e7b603cbb0e48a247d35dc3f6c870ae59ae99ff56"
+    },
+    "N10_hidden_P3_no_probe.npz": {
+      "source_npz_sha256": "f563fa1bc5bc8d2982dee6bd3323d415c668d360c89d895a91d5078cfbaf385c",
+      "source_summary_sha256": "42dcb8a2670c2aac80c1cf267af5ec3075b267b2503875b875f6bed5855a3793",
+      "source_reward_mean": 3704.022280229811,
+      "source_reward_se": 9.828691914073893,
+      "source_window_cvar95": 12.819444962953602,
+      "export_npz_sha256": "1312aa70537ecf4b898431929bbec3171cd5da80a8fc2332407bbfca3e713920"
+    },
+    "N10_hidden_shdpo2_probe_s0.npz": {
+      "source_npz_sha256": "fcf4ae797dde11f79e7bbf4fd53f77e2ad848b001584389eb69367dee4a15120",
+      "source_summary_sha256": "f102c942f022e3814d017c7ca77c2a416a235ece74b16547e08e2f3f048d9c9b",
+      "source_reward_mean": 3958.849745185579,
+      "source_reward_se": 8.192304312382495,
+      "source_window_cvar95": 11.222374025229513,
+      "export_npz_sha256": "c9f2dde40f4c0d9f79b43573e4ddd6427813c082fb4a0bba8f2ccb882904b9da"
+    },
+    "N10_hidden_shdpo2_probe_s1.npz": {
+      "source_npz_sha256": "2d2010a3a9d9096d4da473df78834970c19b0729084b5bac40472c2d77a8da3f",
+      "source_summary_sha256": "693ed6b1c29b9b6259a640ea32f5db6e1fdfc594a3657a60d89c105bd847b4e6",
+      "source_reward_mean": 3934.3674401143985,
+      "source_reward_se": 8.363794049655308,
+      "source_window_cvar95": 11.454629332341723,
+      "export_npz_sha256": "be76c87d02ec9ff717ea49b3e45e163e6ef2d457e77f241b5fdac528f4eac9db"
+    },
+    "N10_hidden_shdpo2_probe_s2.npz": {
+      "source_npz_sha256": "0a74088b45a4c9eb991cfeb4c3429f7a59ae24b946ddb97490fe88f24f231772",
+      "source_summary_sha256": "aef06886e3bedda12af6458805fc276a9c905e358f2be91f9b24e5ba4083e37f",
+      "source_reward_mean": 3935.434265447715,
+      "source_reward_se": 8.183625482195131,
+      "source_window_cvar95": 11.36112260207949,
+      "export_npz_sha256": "baba31e07d5cb3fb3481b0361c756a5ebf8bf3e25f303115a3b4dd3d07d305de"
+    },
+    "N10_hidden_shdpo2_probe_s3.npz": {
+      "source_npz_sha256": "18132e0a08db00215999447c3063c07206311ffe562eb1a1f1aa116fea98d169",
+      "source_summary_sha256": "0a96afb0044c9f95a30642d731f3bcd96b061b5d629d4802999142bbc984eb35",
+      "source_reward_mean": 3945.9651435252517,
+      "source_reward_se": 8.072439347099563,
+      "source_window_cvar95": 11.187658029770402,
+      "export_npz_sha256": "1902b38cf9bea8eadfe08def5f919539c465da04f552e2d7f70dc2bedaac2f13"
+    },
+    "N10_hidden_shdpo2_probe_s4.npz": {
+      "source_npz_sha256": "4900f2a42de2d8b05716c0be9cc07e59074f5e4e9a500c403936d33bafb0b12d",
+      "source_summary_sha256": "c29fec936df320c6a54461f6b2764ef4310e745a8f4199977abf9eba53c0fb5a",
+      "source_reward_mean": 3960.7788387807527,
+      "source_reward_se": 8.40215567437577,
+      "source_window_cvar95": 11.628011997332543,
+      "export_npz_sha256": "7366a785ed88016f87e58fd7b197418b9af5a17b1903617b556f9bd6bb7a0344"
+    },
+    "N10_hidden_shdpo2_s0.npz": {
+      "source_npz_sha256": "69774e2bd50a4eac2dafca147c953f23922e6842f4bf51a9f253be51484f4361",
+      "source_summary_sha256": "e6ac31e48dffd976097151be56bc7142d9ba377187a59c63bccd7f339e227fe6",
+      "source_reward_mean": 3797.5485844600917,
+      "source_reward_se": 8.297693403209092,
+      "source_window_cvar95": 11.320775705521141,
+      "export_npz_sha256": "6715f2bb0a9e6448e0178ba7d0a8cf56f6f5df4fa02b6d68c8f5cabf0477e2f7"
+    },
+    "N10_hidden_shdpo2_s1.npz": {
+      "source_npz_sha256": "88800f3518886c425ae77ca1d69ff23f4ce0392d860a49dc533c5891358ac21d",
+      "source_summary_sha256": "1f639f677c876857ae5b9821fe86768f6f35a5485da97bb9f9d4f2c2395b83a8",
+      "source_reward_mean": 3787.784334419809,
+      "source_reward_se": 8.4955390790311,
+      "source_window_cvar95": 11.603024368879002,
+      "export_npz_sha256": "ee87618ae3b1c1a9d0698a1469d44019a6b0de42e542a351c75f39314b3e2849"
+    },
+    "N10_hidden_shdpo2_s2.npz": {
+      "source_npz_sha256": "e34370eb660ad02abc3bcc86124d09fa92e4acce2375690545fd99a0616f66b9",
+      "source_summary_sha256": "aeb5128a91cb8cf34de6e0984858a785f98d05260a21c01addd2f2ef5ef828cd",
+      "source_reward_mean": 3771.955230720759,
+      "source_reward_se": 8.268018234434543,
+      "source_window_cvar95": 11.489756045259758,
+      "export_npz_sha256": "e6b8c040457783157ea22111b760f429e6b8af9d4f46e1dd6da4037c46e09f47"
+    },
+    "N10_hidden_shdpo2_s3.npz": {
+      "source_npz_sha256": "913397552c67e5e692ac24c6c6efa0035e0c3a3d5b1ebfb5bf31e48c1b0838d2",
+      "source_summary_sha256": "8fefd5bbad591f1dcffb703d46fd42ff7e635ad09ae110cd5c304a140a439421",
+      "source_reward_mean": 3774.6815209814504,
+      "source_reward_se": 8.20679708499644,
+      "source_window_cvar95": 11.33969031099605,
+      "export_npz_sha256": "911497d7e42aa374c6f0ad1cf59ab7f756e4a288a2607804e9d04e30b8c9ef5a"
+    },
+    "N10_hidden_shdpo2_s4.npz": {
+      "source_npz_sha256": "089f568869048f8f205f4e3c1f51d75dfa0791c55c44edb896d9f4d8bf29dd53",
+      "source_summary_sha256": "3431dd00bc4af9c417b1769a3e6bc0851335ef1ab8d680cd6c9dd5e7c758da5b",
+      "source_reward_mean": 3791.2543996770128,
+      "source_reward_se": 8.47486293131471,
+      "source_window_cvar95": 11.721054954778637,
+      "export_npz_sha256": "2fb2c0f0bcfd3542b00e5789ffca4e241055988f2483171edbe7daf8a29db576"
+    },
+    "N20_full_shdpo2_s0.npz": {
+      "source_npz_sha256": "32a8dbf64e6d68efafb7d2a011d5783c1951104e9b324e843fb3bc182a1ed01d",
+      "source_summary_sha256": "98df66e196b39afe1f7fd644cffde36f432ed66dbe3f945b1685caa93ec97123",
+      "source_reward_mean": 9657.241936545288,
+      "source_reward_se": 5.450685761864544,
+      "source_window_cvar95": 4.618172724315821,
+      "export_npz_sha256": "b88e9cb4972fc6b65939cfdbf6ce1a26b24549ba4a9dbd373d4dc9fa7a520d80"
+    },
+    "N20_full_shdpo2_s1.npz": {
+      "source_npz_sha256": "2446f5ee97c672622a7377fdbcb380f5b2b09ad440e6fbea39fad7d17bcc077c",
+      "source_summary_sha256": "f3abea28133372558235a6ed4f3cbb1fad36de17404a64b691973b2340216a53",
+      "source_reward_mean": 9650.69067148301,
+      "source_reward_se": 5.464859924573955,
+      "source_window_cvar95": 4.627130551748306,
+      "export_npz_sha256": "c8294ebdb7882c2bb940cc8cc029c585f1e89510ebce7a66c5aceacd6b3abb77"
+    },
+    "N20_full_shdpo2_s2.npz": {
+      "source_npz_sha256": "b8294f0478601210fd768ab57388b67de0c0ac72ad7345eaa6e01ace68df8f4b",
+      "source_summary_sha256": "70a093728953d753531c7ea458eb35d1dcc5847ebb1ca7e79fca0dcd7695e9ee",
+      "source_reward_mean": 9653.703008354452,
+      "source_reward_se": 5.4545200459280085,
+      "source_window_cvar95": 4.619236742903087,
+      "export_npz_sha256": "55b4a58212ccd48cdc8a58f3d84f27e1643a9883d1f90ffcf1c6597e71c1dbe3"
+    },
+    "N20_full_shdpo2_s3.npz": {
+      "source_npz_sha256": "787ac3dda6b19ff6a1cd27d1bd996526e6ac940fe5ff602e3a1b41efb7eb8b92",
+      "source_summary_sha256": "3acf8372ad98617b852b0b847cd55c30c449ec44c3450986747f81b9fb1ca1b8",
+      "source_reward_mean": 9659.030368102116,
+      "source_reward_se": 5.448363542805779,
+      "source_window_cvar95": 4.613660950408301,
+      "export_npz_sha256": "5dc7d5fd415680fca514628e4eb5406eb5bda9ffda7074552a04ba2b165ad917"
+    },
+    "N20_full_shdpo2_s4.npz": {
+      "source_npz_sha256": "80a7531d634f1af6ff1896e908c18e965f0b05eb9fc267ff466d3b705c364343",
+      "source_summary_sha256": "76c5640bd4fe8cb245dbdd594bc07e7d9befd3a944d082c37c486cfb57de8668",
+      "source_reward_mean": 9647.383636022927,
+      "source_reward_se": 5.4790218078326705,
+      "source_window_cvar95": 4.633538581152318,
+      "export_npz_sha256": "de7b196aa959c5459767d08f2b561fcb1b395ab7c35c223ac322c35e62492757"
+    },
+    "N20_hidden_P3_no_probe.npz": {
+      "source_npz_sha256": "f90697fc5b8f45ff9db536a240fbbbd4e6ee8d4b08165007463714e820830c06",
+      "source_summary_sha256": "cc2d59f675585c8c70e08130c25b01631c8bcb2fd56f22757d6d288534e785d0",
+      "source_reward_mean": 8288.404539806164,
+      "source_reward_se": 11.048415586118468,
+      "source_window_cvar95": 7.063741683599763,
+      "export_npz_sha256": "1c7b40d7835ac20c619eb2cec46adbfc76c97728e0e34eeb2cca398804aa795a"
+    },
+    "N20_hidden_shdpo2_probe_s0.npz": {
+      "source_npz_sha256": "eb0b2089bafa8e75b87bc55bda90e9ac4b54d401cbea3a4187277eca3a1692a2",
+      "source_summary_sha256": "a40382e9846e9c562e7ea38c7388091e1f270c75f26b098a1d38bdcdf9698bab",
+      "source_reward_mean": 8812.024544713064,
+      "source_reward_se": 8.009422479639671,
+      "source_window_cvar95": 5.383969392554134,
+      "export_npz_sha256": "6e68031bd3264e9be9a3d102bf87af19fd2584d26f9d21fbd8fb8aff9f7e0ed5"
+    },
+    "N20_hidden_shdpo2_probe_s1.npz": {
+      "source_npz_sha256": "e03d67ddec8705bd1f2e245e23f939b9142471a49ee567c2d1d5c30e410fbdf6",
+      "source_summary_sha256": "1a732303ead5855d28520aad4989ee076d03cdb22888660358ac4a49a39ee524",
+      "source_reward_mean": 8844.75195205528,
+      "source_reward_se": 8.198334913296419,
+      "source_window_cvar95": 5.512282839716471,
+      "export_npz_sha256": "2fc5803aa2c8e87ad90fe8010c4edd29559ff98fb276906fbadaf4097bd088c4"
+    },
+    "N20_hidden_shdpo2_probe_s2.npz": {
+      "source_npz_sha256": "468985c08626536dc36f921b8d2786e885bdedb99f7a2872c8519d76ba19b074",
+      "source_summary_sha256": "848f4ed5948ea883b497cdf8535c280c6a2c3f4f1d4c109df75df72966d7a982",
+      "source_reward_mean": 8816.299301946548,
+      "source_reward_se": 7.979028190965931,
+      "source_window_cvar95": 5.383050796069411,
+      "export_npz_sha256": "823ce1b6174f12df888a6ad5a8b24f1b3f1541bf8848a2c775b96622cc3ddafe"
+    },
+    "N20_hidden_shdpo2_probe_s3.npz": {
+      "source_npz_sha256": "b3742004f32acc7b3f1f02401cb9175160b677ba2f443e99cb855bc4ac180237",
+      "source_summary_sha256": "4cbe3b1713148f478b9befb309059e2744f9bef645cbb0c9fad6afceb8b0a803",
+      "source_reward_mean": 8828.47969980348,
+      "source_reward_se": 8.049760389304586,
+      "source_window_cvar95": 5.443102751258908,
+      "export_npz_sha256": "606ed5e291f8e16e55bcf2854a5168e981c631ffd78c91907a45688952acea31"
+    },
+    "N20_hidden_shdpo2_probe_s4.npz": {
+      "source_npz_sha256": "ce983997cf31c09a7bc99f2c09947d29533f41ae39c752e17baa2fac82d8575c",
+      "source_summary_sha256": "83a6a5e403354044dcee3d92650351fc22126d20d0e350ff22b3c8e667bbc1a8",
+      "source_reward_mean": 8863.822431128856,
+      "source_reward_se": 8.238111706053866,
+      "source_window_cvar95": 5.604473964296883,
+      "export_npz_sha256": "9387022bb440594a4ecad63582a3ef67c8edbd40abd0df58620619a8728a0eb5"
+    },
+    "N20_hidden_shdpo2_s0.npz": {
+      "source_npz_sha256": "afeccd13c3d935d311700c99b2e77cf461427e4dc79bf47485d5793c328c5799",
+      "source_summary_sha256": "daa4946a78d65d7ec559ba924af336965b2d14ccbc987de3320dfcc1b2e39c63",
+      "source_reward_mean": 8435.192790445151,
+      "source_reward_se": 8.980943195778455,
+      "source_window_cvar95": 5.643240170970705,
+      "export_npz_sha256": "e8c93ae00bbe64f24452f258e935582bfd3829893d10ff0aaf019e16b6f43b35"
+    },
+    "N20_hidden_shdpo2_s1.npz": {
+      "source_npz_sha256": "b87ab47839447ed396497b03c236050984adb112655cdb02a2cfd4ded2b4b823",
+      "source_summary_sha256": "0d9e826f54d1413884e2112629808e41ef5134b0f1f96bee1ae206c5b2e91019",
+      "source_reward_mean": 8403.315477873268,
+      "source_reward_se": 9.20378705104995,
+      "source_window_cvar95": 5.76281251174806,
+      "export_npz_sha256": "1eaac7a6df05ca179a98b3b6f44bfd218e3cc85236f9895d7111aeb364e5385f"
+    },
+    "N20_hidden_shdpo2_s2.npz": {
+      "source_npz_sha256": "3ae58b56000e9d23a7ccffc8b7013938af2d8f1aca979649929239f856638bde",
+      "source_summary_sha256": "0b2c38f071cbdf2eda4245707198a60872bf4ef73739e46b379e250994cd58fb",
+      "source_reward_mean": 8462.390187638981,
+      "source_reward_se": 8.824735431347717,
+      "source_window_cvar95": 5.596580720288804,
+      "export_npz_sha256": "724773d55ece9d4e1c041aeee6da2ab6436542414e35fcca88a56a6e14557c7d"
+    },
+    "N20_hidden_shdpo2_s3.npz": {
+      "source_npz_sha256": "1344c0944114fc8eefe9d6fe318881023f160ed9e50e8d58b73d962f04aafb3b",
+      "source_summary_sha256": "e191246cc650220ba14491a6a2dc9607d5a9a34c6f91a6fdc9213465d24814f5",
+      "source_reward_mean": 8409.655447585934,
+      "source_reward_se": 9.008006135922018,
+      "source_window_cvar95": 5.694017584355076,
+      "export_npz_sha256": "8a731645417b1856d1c16e29197340f0de5b846ac3a0c0e1ea3a906fbc64a690"
+    },
+    "N20_hidden_shdpo2_s4.npz": {
+      "source_npz_sha256": "d5c0ac755869370949e033f389f27672f76f3413ae293141822e611cf3159ee3",
+      "source_summary_sha256": "f66344e8eff4eb732d3581caaf34850b530a9497802c89e60ed99a3e08c6b49a",
+      "source_reward_mean": 8416.993325690271,
+      "source_reward_se": 9.281403791927696,
+      "source_window_cvar95": 5.87437156213583,
+      "export_npz_sha256": "0cfe27a7ca2e33735048cdf4adc970816ac3cc72e42912044cbfecfe66ebaf93"
+    },
+    "N50_full_shdpo2_s0.npz": {
+      "source_npz_sha256": "d3654f97932017f11c1fc54cdcc0eb8be177edd81aaa405726ea8d4c01efe360",
+      "source_summary_sha256": "e20966269ea6329d1413055fc374b8879110f48456b7064de19fc395a7c81da8",
+      "source_reward_mean": 23838.182776756646,
+      "source_reward_se": 6.222438092288389,
+      "source_window_cvar95": 1.7777867471238902,
+      "export_npz_sha256": "d8805bf9d27826dd37138b2c528a7976c28a8b486efe02187916b250cadce7f4"
+    },
+    "N50_full_shdpo2_s1.npz": {
+      "source_npz_sha256": "0851a260c37bb60bb894758e89d60f57bc3995ef33b7e2ab663e0ddd5b39bb56",
+      "source_summary_sha256": "793d6e05133d0e6d3d86db3a91f40fc2141dbd3f16ed5ec42f9c895d28474429",
+      "source_reward_mean": 23837.537061485196,
+      "source_reward_se": 6.22273779542168,
+      "source_window_cvar95": 1.7770953379553178,
+      "export_npz_sha256": "bbf9f620513ab590e8f87b154d812769b19efbbf3112cf00c6ed08ba53779b6f"
+    },
+    "N50_full_shdpo2_s2.npz": {
+      "source_npz_sha256": "f96cdb932255ab0e914990c625e4359cc7b9ba614d7b2cc35862901f702f2ef0",
+      "source_summary_sha256": "96f5bcabef9fa3d84a1b936f748eabedc833ea7576b321325a5b786df2b23850",
+      "source_reward_mean": 23832.22410964876,
+      "source_reward_se": 6.199106488329133,
+      "source_window_cvar95": 1.7663220663669794,
+      "export_npz_sha256": "1f5fbcff4f1e057176961cf50da69538145eb3a75b08f191da93f5ae48169d53"
+    },
+    "N50_full_shdpo2_s3.npz": {
+      "source_npz_sha256": "351d926707ff0f08d4298aa0af6f57866cbc6ef9a13f39382fefb293100835b9",
+      "source_summary_sha256": "0b407a2198c1ed368741e2b9d180777dd520a84353578cc85a80818143a796d6",
+      "source_reward_mean": 23830.54213308323,
+      "source_reward_se": 6.25868385285226,
+      "source_window_cvar95": 1.7942390720652879,
+      "export_npz_sha256": "537d38acdc721cafb54e2178fb7bbecfb2952519cdb1c764e875a7384984278e"
+    },
+    "N50_full_shdpo2_s4.npz": {
+      "source_npz_sha256": "623a700b370645ae701993abc0f6c903c96e3149c9a511eb09bfc2b6d328adad",
+      "source_summary_sha256": "d23f26466f1638d7aed1342ad02d4360bdb6be04220d9551562f5470240e1463",
+      "source_reward_mean": 23822.94531993885,
+      "source_reward_se": 6.172282912767558,
+      "source_window_cvar95": 1.7412346511728158,
+      "export_npz_sha256": "07735a94a4fd702c80eefefb2d74cb50be6f43d02d91ab6f56d114153c157e0e"
+    },
+    "N50_hidden_P3_no_probe.npz": {
+      "source_npz_sha256": "fa158a174abf94a3e78c0c2c5bd999a06b39bcca72d562f7e57267fd00022bcb",
+      "source_summary_sha256": "75258738f8c2f7a099204c584ac89171f1918f24321cfd40ebda7df403896319",
+      "source_reward_mean": 20971.958010777682,
+      "source_reward_se": 18.164348526041366,
+      "source_window_cvar95": 4.354946664404006,
+      "export_npz_sha256": "5bec4baa6c201f4eae98474707263a503d7a8d6d69859bd63035d776ad13d357"
+    },
+    "N50_hidden_shdpo2_probe_s0.npz": {
+      "source_npz_sha256": "46b0a7d618efe11cd3b804ca92615cd5948d652ea94a72dcb994f5835d618dd0",
+      "source_summary_sha256": "2d012192a79dca22b981999850e8bb642dbb76531f8b1d6b0c3a97c1cb205db9",
+      "source_reward_mean": 22048.14179778422,
+      "source_reward_se": 12.428422309814916,
+      "source_window_cvar95": 2.776778961362674,
+      "export_npz_sha256": "aaf845b858f336ee7aaec9982c2fc6fc6bc0e56de063612542e6f7ef098d6963"
+    },
+    "N50_hidden_shdpo2_probe_s1.npz": {
+      "source_npz_sha256": "829b3bf8853302c0326fb9e5cd5219a2f52cf85f38ba7a6a1b21e33a9c11488e",
+      "source_summary_sha256": "a7ff384c8e821e71380835080e1e315e88eab3d6f13bb286343cf7897fdac16d",
+      "source_reward_mean": 22105.06949233405,
+      "source_reward_se": 11.622902513473539,
+      "source_window_cvar95": 2.426014942219819,
+      "export_npz_sha256": "c3606fa014f9f910620d24a33dc4a81905fee018ebd1eee91a5c286deb883715"
+    },
+    "N50_hidden_shdpo2_probe_s2.npz": {
+      "source_npz_sha256": "260c7581cc488425a1d0734b909c20edcc04b2c0a713699aba05095ae4638b94",
+      "source_summary_sha256": "4ed8a5b0e4f66a83cea004c9c898e0d7585984b13f3b5c73a34f951d6bfd09e6",
+      "source_reward_mean": 22042.030646739404,
+      "source_reward_se": 12.414543111034785,
+      "source_window_cvar95": 2.6437486155183434,
+      "export_npz_sha256": "c179e450dc665162308a59d64eb240dac21187a2570164be99d1af0e59b7502b"
+    },
+    "N50_hidden_shdpo2_probe_s3.npz": {
+      "source_npz_sha256": "1c85dfe72888cb28fe597e8e38540c8f2373e52d439973c06f21ba621b7a7314",
+      "source_summary_sha256": "e56d08be516bbb68b7f25d4848d330857622f8e594ea4a47c5220ca42fcd5389",
+      "source_reward_mean": 21961.613523961172,
+      "source_reward_se": 12.553028788921274,
+      "source_window_cvar95": 2.7586036478174316,
+      "export_npz_sha256": "db9611a92a99e387869af76ec251b9a228d363bd068c51406cade0652ad62f90"
+    },
+    "N50_hidden_shdpo2_probe_s4.npz": {
+      "source_npz_sha256": "ad05b02777a7c98885fa535a77ae8d14fc3a06ddb5931213d38137d14bcf2677",
+      "source_summary_sha256": "eba6b759259bc066e3b1e39776f7d23bf7baa498464131dd5575bcdd297370d3",
+      "source_reward_mean": 22120.18530726697,
+      "source_reward_se": 12.022190204151427,
+      "source_window_cvar95": 2.6173455431211625,
+      "export_npz_sha256": "397f55c286ed72b50baa729cb82ef3d68097675c3eb18dec44b73d8f1fe4aaf7"
+    },
+    "N50_hidden_shdpo2_s0.npz": {
+      "source_npz_sha256": "9b5c44dcf80401a6bb523f805379288c0fb8ac80ddbbd0b5e291470ae8a53246",
+      "source_summary_sha256": "908b19f5861cdc61eaad85cdd36fe33f5948e10d785ee1f93fa0eccb412079dd",
+      "source_reward_mean": 20983.419038585584,
+      "source_reward_se": 16.134285397786595,
+      "source_window_cvar95": 3.011182582931448,
+      "export_npz_sha256": "ee1a882e552f40993cfd08ca150ad21f82036eaa58413b71ec9139b407ed3155"
+    },
+    "N50_hidden_shdpo2_s1.npz": {
+      "source_npz_sha256": "2e6e7d39ced7f38b166c37b2a60934df35101ce20fb2616c7660b6bbd1d2b89d",
+      "source_summary_sha256": "9838776034e3d19f808e8602de822408e8952631bb3bbc530b373dede2486085",
+      "source_reward_mean": 21120.21534425916,
+      "source_reward_se": 15.057569851600267,
+      "source_window_cvar95": 2.7558218093541607,
+      "export_npz_sha256": "aab6591ee70326658243526c752882eff5ed5b88a7a1644d99668b3b7c94d7bc"
+    },
+    "N50_hidden_shdpo2_s2.npz": {
+      "source_npz_sha256": "a3d76acc4eccb4ab7e52423b731807f3f187af226dc65315882ed1d160c77860",
+      "source_summary_sha256": "28daa84f59731807548508055a513940b94d01848f4192089774f2de2826d15f",
+      "source_reward_mean": 21135.0801374408,
+      "source_reward_se": 14.737614418976422,
+      "source_window_cvar95": 2.909700874489516,
+      "export_npz_sha256": "da13cf4b426dfd94d398a15f9dee0c86b64549efa5e09554f84437f3d8e726a2"
+    },
+    "N50_hidden_shdpo2_s3.npz": {
+      "source_npz_sha256": "ad254738eaeab09966008dc2a465c0bcc357b73e20e6370af2392fab32080016",
+      "source_summary_sha256": "d5849815c7fd2357cfd19d6a19ec6cf7bd54df080166be4f41715038cb1ffc66",
+      "source_reward_mean": 20844.89864079265,
+      "source_reward_se": 16.89734043169754,
+      "source_window_cvar95": 3.0935267160711835,
+      "export_npz_sha256": "da6c490cf06ebd9a4e60327027de2c49ee4c7947b953927f67d5d0a908c2b365"
+    },
+    "N50_hidden_shdpo2_s4.npz": {
+      "source_npz_sha256": "3c76e08b13c3d361b864326024a523c72707702a22479031d76b7c5751d60026",
+      "source_summary_sha256": "da87328509e56f8b53e334038b0944000e3c2b455472871edb4dce9f85b87095",
+      "source_reward_mean": 21016.707640649318,
+      "source_reward_se": 15.4347187383316,
+      "source_window_cvar95": 2.9153890890634426,
+      "export_npz_sha256": "c5afbea4ef88140ab261c4cb921d088718b00cd7530e0af1ea35723a249dbbf0"
+    }
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "scope": "Descriptive spread of the held-out episode mean across five archived S-HDPO v2 fitting seeds, for the same recorded network and test paths. The probe variant uses the same five fits. D2P has one selected test score per cell; its fit-to-fit dispersion is unavailable.",
+  "budget_definition": "Counts cover each selected CMA run and the refit chain actually used to initialize it, including train-split selection evaluations. The optimizer alone counts generations times population times episodes per candidate. Refit rollouts use the last logged training-iteration count of each completed stage, even when an earlier iterate was selected. Summing chains across cells double-counts shared fits. IR table construction, other development runs and any unlogged interrupted work are outside the per-chain counts. Episodes across stages may have different horizons and may reuse common random numbers.",
+  "units": {
+    "reward": "mean reward per scored period; each seed mean uses the same 20,000 held-out episodes for its cell",
+    "spread": "range and sample standard deviation of five seed means, not a confidence interval",
+    "episodes": "recorded simulator episodes per run (policy evaluations, not unique exogenous paths)"
+  },
+  "selection_summary_sha256": "db316474df5ce356f87059b0f9829325140628bd64c2a4090f98710373789092",
+  "recorded_development_totals": {
+    "val": 1025500,
+    "train": 5642208
+  },
+  "cells": {
+    "N10_full": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 4493.399418171506,
+            "source": "N10_full_shdpo2_s0.json",
+            "source_sha256": "f5c4a8fbecdbdbba56a0898eee6293f3ee6ecb7d11ea89a5b867d5ff883837e9"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 4498.024849318102,
+            "source": "N10_full_shdpo2_s1.json",
+            "source_sha256": "323680f78a7c78d061f186f0c7e2d47822b8d8c89b65c9b2257b3858debd7a77"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 4507.5713111164005,
+            "source": "N10_full_shdpo2_s2.json",
+            "source_sha256": "43ab1b5db1c96bddab364c377778016588a4fe8e4251fa4e11a3ee249560d188"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 4501.4232147559,
+            "source": "N10_full_shdpo2_s3.json",
+            "source_sha256": "dc32843ee00d0ce7d824af2aee9822e48971819457c3c61e0b78f4ac77a3d0de"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 4502.637999195694,
+            "source": "N10_full_shdpo2_s4.json",
+            "source_sha256": "4dbbfa08ef0222b16e8ebde961870f7bb7765a46ba207bbea07859a330a0c288"
+          }
+        ],
+        "range": [
+          4493.399418171506,
+          4507.5713111164005
+        ],
+        "average": 4500.61135851152,
+        "sample_sd": 5.28936282934973
+      },
+      "D2P": {
+        "selected_test_summary": "dac541e322e13864d225d7931051c7f5dd041effc187cd8c667449c17e48012e",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N10_full_c",
+          "fit_N10_full_sep2"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 350000,
+        "cma_train_counter": 354000,
+        "all_refit_rollouts": 19080,
+        "all_refit_train_counters": 45080,
+        "cma_plus_refit_train_counters": 399080,
+        "cma_plus_refit_validation_counters": 30000
+      }
+    },
+    "N10_hidden": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 3797.5485844600917,
+            "source": "N10_hidden_shdpo2_s0.json",
+            "source_sha256": "e6ac31e48dffd976097151be56bc7142d9ba377187a59c63bccd7f339e227fe6"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 3787.784334419809,
+            "source": "N10_hidden_shdpo2_s1.json",
+            "source_sha256": "1f639f677c876857ae5b9821fe86768f6f35a5485da97bb9f9d4f2c2395b83a8"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 3771.955230720759,
+            "source": "N10_hidden_shdpo2_s2.json",
+            "source_sha256": "aeb5128a91cb8cf34de6e0984858a785f98d05260a21c01addd2f2ef5ef828cd"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 3774.6815209814504,
+            "source": "N10_hidden_shdpo2_s3.json",
+            "source_sha256": "8fefd5bbad591f1dcffb703d46fd42ff7e635ad09ae110cd5c304a140a439421"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 3791.2543996770128,
+            "source": "N10_hidden_shdpo2_s4.json",
+            "source_sha256": "3431dd00bc4af9c417b1769a3e6bc0851335ef1ab8d680cd6c9dd5e7c758da5b"
+          }
+        ],
+        "range": [
+          3771.955230720759,
+          3797.5485844600917
+        ],
+        "average": 3784.6448140518246,
+        "sample_sd": 10.95836706527453
+      },
+      "shdpo2_probe": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 3958.849745185579,
+            "source": "N10_hidden_shdpo2_probe_s0.json",
+            "source_sha256": "f102c942f022e3814d017c7ca77c2a416a235ece74b16547e08e2f3f048d9c9b"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 3934.3674401143985,
+            "source": "N10_hidden_shdpo2_probe_s1.json",
+            "source_sha256": "693ed6b1c29b9b6259a640ea32f5db6e1fdfc594a3657a60d89c105bd847b4e6"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 3935.434265447715,
+            "source": "N10_hidden_shdpo2_probe_s2.json",
+            "source_sha256": "aef06886e3bedda12af6458805fc276a9c905e358f2be91f9b24e5ba4083e37f"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 3945.9651435252517,
+            "source": "N10_hidden_shdpo2_probe_s3.json",
+            "source_sha256": "0a96afb0044c9f95a30642d731f3bcd96b061b5d629d4802999142bbc984eb35"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 3960.7788387807527,
+            "source": "N10_hidden_shdpo2_probe_s4.json",
+            "source_sha256": "c29fec936df320c6a54461f6b2764ef4310e745a8f4199977abf9eba53c0fb5a"
+          }
+        ],
+        "range": [
+          3934.3674401143985,
+          3960.7788387807527
+        ],
+        "average": 3947.0790866107395,
+        "sample_sd": 12.496602523983235
+      },
+      "D2P": {
+        "selected_test_summary": "9bc9a4b9f081c67fde78ff52f0321353ae80686fe74ae77b2d5f45c3768da538",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N10_hidden_c",
+          "fit_N10_hidden_h",
+          "fit_N10_hidden_p0.4_5",
+          "fit_N10_full_a"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 246400,
+        "cma_train_counter": 250400,
+        "all_refit_rollouts": 12480,
+        "all_refit_train_counters": 50480,
+        "cma_plus_refit_train_counters": 300880,
+        "cma_plus_refit_validation_counters": 42000
+      }
+    },
+    "N20_full": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 9657.241936545288,
+            "source": "N20_full_shdpo2_s0.json",
+            "source_sha256": "98df66e196b39afe1f7fd644cffde36f432ed66dbe3f945b1685caa93ec97123"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 9650.69067148301,
+            "source": "N20_full_shdpo2_s1.json",
+            "source_sha256": "f3abea28133372558235a6ed4f3cbb1fad36de17404a64b691973b2340216a53"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 9653.703008354452,
+            "source": "N20_full_shdpo2_s2.json",
+            "source_sha256": "70a093728953d753531c7ea458eb35d1dcc5847ebb1ca7e79fca0dcd7695e9ee"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 9659.030368102116,
+            "source": "N20_full_shdpo2_s3.json",
+            "source_sha256": "3acf8372ad98617b852b0b847cd55c30c449ec44c3450986747f81b9fb1ca1b8"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 9647.383636022927,
+            "source": "N20_full_shdpo2_s4.json",
+            "source_sha256": "76c5640bd4fe8cb245dbdd594bc07e7d9befd3a944d082c37c486cfb57de8668"
+          }
+        ],
+        "range": [
+          9647.383636022927,
+          9659.030368102116
+        ],
+        "average": 9653.609924101558,
+        "sample_sd": 4.739991859743443
+      },
+      "D2P": {
+        "selected_test_summary": "6ff99778ebeec8fe984bf0b1fd5e4ee8f912205bd8c9f1cccb64194211385c7b",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N20_full_c",
+          "fit_N20_full_sep2",
+          "fit_N20_full_a"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 140000,
+        "cma_train_counter": 142000,
+        "all_refit_rollouts": 10560,
+        "all_refit_train_counters": 26560,
+        "cma_plus_refit_train_counters": 168560,
+        "cma_plus_refit_validation_counters": 36000
+      }
+    },
+    "N20_hidden": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 8435.192790445151,
+            "source": "N20_hidden_shdpo2_s0.json",
+            "source_sha256": "daa4946a78d65d7ec559ba924af336965b2d14ccbc987de3320dfcc1b2e39c63"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 8403.315477873268,
+            "source": "N20_hidden_shdpo2_s1.json",
+            "source_sha256": "0d9e826f54d1413884e2112629808e41ef5134b0f1f96bee1ae206c5b2e91019"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 8462.390187638981,
+            "source": "N20_hidden_shdpo2_s2.json",
+            "source_sha256": "0b2c38f071cbdf2eda4245707198a60872bf4ef73739e46b379e250994cd58fb"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 8409.655447585934,
+            "source": "N20_hidden_shdpo2_s3.json",
+            "source_sha256": "e191246cc650220ba14491a6a2dc9607d5a9a34c6f91a6fdc9213465d24814f5"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 8416.993325690271,
+            "source": "N20_hidden_shdpo2_s4.json",
+            "source_sha256": "f66344e8eff4eb732d3581caaf34850b530a9497802c89e60ed99a3e08c6b49a"
+          }
+        ],
+        "range": [
+          8403.315477873268,
+          8462.390187638981
+        ],
+        "average": 8425.509445846721,
+        "sample_sd": 23.8243680689441
+      },
+      "shdpo2_probe": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 8812.024544713064,
+            "source": "N20_hidden_shdpo2_probe_s0.json",
+            "source_sha256": "a40382e9846e9c562e7ea38c7388091e1f270c75f26b098a1d38bdcdf9698bab"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 8844.75195205528,
+            "source": "N20_hidden_shdpo2_probe_s1.json",
+            "source_sha256": "1a732303ead5855d28520aad4989ee076d03cdb22888660358ac4a49a39ee524"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 8816.299301946548,
+            "source": "N20_hidden_shdpo2_probe_s2.json",
+            "source_sha256": "848f4ed5948ea883b497cdf8535c280c6a2c3f4f1d4c109df75df72966d7a982"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 8828.47969980348,
+            "source": "N20_hidden_shdpo2_probe_s3.json",
+            "source_sha256": "4cbe3b1713148f478b9befb309059e2744f9bef645cbb0c9fad6afceb8b0a803"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 8863.822431128856,
+            "source": "N20_hidden_shdpo2_probe_s4.json",
+            "source_sha256": "83a6a5e403354044dcee3d92650351fc22126d20d0e350ff22b3c8e667bbc1a8"
+          }
+        ],
+        "range": [
+          8812.024544713064,
+          8863.822431128856
+        ],
+        "average": 8833.075585929446,
+        "sample_sd": 21.37415627266073
+      },
+      "D2P": {
+        "selected_test_summary": "243f4d17a2d1009945fb953798a64e7825ab75aa33ae5274c11f23956935977c",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N20_hidden_c",
+          "fit_N20_hidden_h",
+          "fit_N20_full_sep2",
+          "fit_N20_full_a"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 100800,
+        "cma_train_counter": 102800,
+        "all_refit_rollouts": 14400,
+        "all_refit_train_counters": 35400,
+        "cma_plus_refit_train_counters": 138200,
+        "cma_plus_refit_validation_counters": 46000
+      }
+    },
+    "N50_full": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 23838.182776756646,
+            "source": "N50_full_shdpo2_s0.json",
+            "source_sha256": "e20966269ea6329d1413055fc374b8879110f48456b7064de19fc395a7c81da8"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 23837.537061485196,
+            "source": "N50_full_shdpo2_s1.json",
+            "source_sha256": "793d6e05133d0e6d3d86db3a91f40fc2141dbd3f16ed5ec42f9c895d28474429"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 23832.22410964876,
+            "source": "N50_full_shdpo2_s2.json",
+            "source_sha256": "96f5bcabef9fa3d84a1b936f748eabedc833ea7576b321325a5b786df2b23850"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 23830.54213308323,
+            "source": "N50_full_shdpo2_s3.json",
+            "source_sha256": "0b407a2198c1ed368741e2b9d180777dd520a84353578cc85a80818143a796d6"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 23822.94531993885,
+            "source": "N50_full_shdpo2_s4.json",
+            "source_sha256": "d23f26466f1638d7aed1342ad02d4360bdb6be04220d9551562f5470240e1463"
+          }
+        ],
+        "range": [
+          23822.94531993885,
+          23838.182776756646
+        ],
+        "average": 23832.286280182536,
+        "sample_sd": 6.1773543829507975
+      },
+      "D2P": {
+        "selected_test_summary": "66e9f1bc20e9430c4c1e4595bb3543b368505d3379129487b7e6ce7674416976",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N50_full_c",
+          "fit_N50_full_sep2",
+          "fit_N50_full_a"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 32928,
+        "cma_train_counter": 33928,
+        "all_refit_rollouts": 3744,
+        "all_refit_train_counters": 8744,
+        "cma_plus_refit_train_counters": 42672,
+        "cma_plus_refit_validation_counters": 12000
+      }
+    },
+    "N50_hidden": {
+      "shdpo2": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 20983.419038585584,
+            "source": "N50_hidden_shdpo2_s0.json",
+            "source_sha256": "908b19f5861cdc61eaad85cdd36fe33f5948e10d785ee1f93fa0eccb412079dd"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 21120.21534425916,
+            "source": "N50_hidden_shdpo2_s1.json",
+            "source_sha256": "9838776034e3d19f808e8602de822408e8952631bb3bbc530b373dede2486085"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 21135.0801374408,
+            "source": "N50_hidden_shdpo2_s2.json",
+            "source_sha256": "28daa84f59731807548508055a513940b94d01848f4192089774f2de2826d15f"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 20844.89864079265,
+            "source": "N50_hidden_shdpo2_s3.json",
+            "source_sha256": "d5849815c7fd2357cfd19d6a19ec6cf7bd54df080166be4f41715038cb1ffc66"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 21016.707640649318,
+            "source": "N50_hidden_shdpo2_s4.json",
+            "source_sha256": "da87328509e56f8b53e334038b0944000e3c2b455472871edb4dce9f85b87095"
+          }
+        ],
+        "range": [
+          20844.89864079265,
+          21135.0801374408
+        ],
+        "average": 21020.0641603455,
+        "sample_sd": 117.57553427476327
+      },
+      "shdpo2_probe": {
+        "fit_means": [
+          {
+            "fitting_seed": 0,
+            "mean_reward": 22048.14179778422,
+            "source": "N50_hidden_shdpo2_probe_s0.json",
+            "source_sha256": "2d012192a79dca22b981999850e8bb642dbb76531f8b1d6b0c3a97c1cb205db9"
+          },
+          {
+            "fitting_seed": 1,
+            "mean_reward": 22105.06949233405,
+            "source": "N50_hidden_shdpo2_probe_s1.json",
+            "source_sha256": "a7ff384c8e821e71380835080e1e315e88eab3d6f13bb286343cf7897fdac16d"
+          },
+          {
+            "fitting_seed": 2,
+            "mean_reward": 22042.030646739404,
+            "source": "N50_hidden_shdpo2_probe_s2.json",
+            "source_sha256": "4ed8a5b0e4f66a83cea004c9c898e0d7585984b13f3b5c73a34f951d6bfd09e6"
+          },
+          {
+            "fitting_seed": 3,
+            "mean_reward": 21961.613523961172,
+            "source": "N50_hidden_shdpo2_probe_s3.json",
+            "source_sha256": "e56d08be516bbb68b7f25d4848d330857622f8e594ea4a47c5220ca42fcd5389"
+          },
+          {
+            "fitting_seed": 4,
+            "mean_reward": 22120.18530726697,
+            "source": "N50_hidden_shdpo2_probe_s4.json",
+            "source_sha256": "eba6b759259bc066e3b1e39776f7d23bf7baa498464131dd5575bcdd297370d3"
+          }
+        ],
+        "range": [
+          21961.613523961172,
+          22120.18530726697
+        ],
+        "average": 22055.40815361716,
+        "sample_sd": 62.63289544597103
+      },
+      "D2P": {
+        "selected_test_summary": "42f57fc07e75b80723d77ca971fa6b5cff8a9e2f39bccc61fcae45a49dc0fa23",
+        "selected_cma_first_then_refit_ancestors": [
+          "cma_N50_hidden_c",
+          "fit_N50_hidden_h",
+          "fit_N50_full_sep2",
+          "fit_N50_full_a"
+        ],
+        "upstream_initialization": "ir2",
+        "cma_optimizer_episodes": 13824,
+        "cma_train_counter": 14824,
+        "all_refit_rollouts": 5088,
+        "all_refit_train_counters": 12588,
+        "cma_plus_refit_train_counters": 27412,
+        "cma_plus_refit_validation_counters": 17000
+      }
+    }
+  },
+  "stage_receipts": {
+    "cma_N10_full_c": {
+      "receipt": "cma_N10_full_c.json",
+      "receipt_sha256": "016e905aef5bcc6a05a107d1c4dfb3cf7de2499a0f1e8f1640c40a1b78ee369e",
+      "initialization": "out/fit_N10_full_sep2.npz",
+      "train_counter": 354000,
+      "validation_counter": 4000,
+      "generations": 25,
+      "population": 14,
+      "episodes_per_candidate": 1000,
+      "optimizer_evaluations": 350000
+    },
+    "fit_N10_full_sep2": {
+      "receipt": "fit_N10_full_sep2.json",
+      "receipt_sha256": "c1b6d3af8597e6f8167ee314e6f8c33f48cf1d27b71b59e9a57edffff54dd1f4",
+      "initialization": "ir2",
+      "train_counter": 45080,
+      "validation_counter": 26000,
+      "last_logged_refit_iteration": 60,
+      "selected_iteration": 35,
+      "refit_rollouts": 19080
+    },
+    "cma_N10_hidden_c": {
+      "receipt": "cma_N10_hidden_c.json",
+      "receipt_sha256": "b7a972237f0b95775e57dedcf2ad9ec43052653ec271da710fa1a74b811fa1eb",
+      "initialization": "out/fit_N10_hidden_h.npz",
+      "train_counter": 250400,
+      "validation_counter": 4000,
+      "generations": 22,
+      "population": 14,
+      "episodes_per_candidate": 800,
+      "optimizer_evaluations": 246400
+    },
+    "fit_N10_hidden_h": {
+      "receipt": "fit_N10_hidden_h.json",
+      "receipt_sha256": "8d534ade29dd391918d420c4bbacc7a805f336eea7c35cad6a9f66683e944691",
+      "initialization": "out/fit_N10_hidden_p0.4_5.npz",
+      "train_counter": 15760,
+      "validation_counter": 10000,
+      "last_logged_refit_iteration": 24,
+      "selected_iteration": 12,
+      "refit_rollouts": 5760
+    },
+    "fit_N10_hidden_p0.4_5": {
+      "receipt": "fit_N10_hidden_p0.4_5.json",
+      "receipt_sha256": "92ec64707e0f1ce65784181eeef5f9c7315551b28ea0f49fc0282d945785e27f",
+      "initialization": "out/fit_N10_full_a.npz",
+      "train_counter": 11920,
+      "validation_counter": 10000,
+      "last_logged_refit_iteration": 16,
+      "selected_iteration": 12,
+      "refit_rollouts": 1920
+    },
+    "fit_N10_full_a": {
+      "receipt": "fit_N10_full_a.json",
+      "receipt_sha256": "2d225cae18d146277f50e89fc37dd98c7ca6336eeba7aff9b1b0b09497c3b5bd",
+      "initialization": "ir2",
+      "train_counter": 22800,
+      "validation_counter": 18000,
+      "last_logged_refit_iteration": 40,
+      "selected_iteration": 25,
+      "refit_rollouts": 4800
+    },
+    "cma_N20_full_c": {
+      "receipt": "cma_N20_full_c.json",
+      "receipt_sha256": "dbde9669b4249e2332b3267f98e7dcbbb4e6e9b691139ac520eca96dc1fb9941",
+      "initialization": "out/fit_N20_full_sep2.npz",
+      "train_counter": 142000,
+      "validation_counter": 4000,
+      "generations": 20,
+      "population": 14,
+      "episodes_per_candidate": 500,
+      "optimizer_evaluations": 140000
+    },
+    "fit_N20_full_sep2": {
+      "receipt": "fit_N20_full_sep2.json",
+      "receipt_sha256": "b1fb5e57a1e95efd205146a00bfba60889b473c37b4f1cd635fff722ed407700",
+      "initialization": "out/fit_N20_full_a.npz",
+      "train_counter": 12760,
+      "validation_counter": 14000,
+      "last_logged_refit_iteration": 30,
+      "selected_iteration": 20,
+      "refit_rollouts": 5760
+    },
+    "fit_N20_full_a": {
+      "receipt": "fit_N20_full_a.json",
+      "receipt_sha256": "995c74936c8c1bfae586a4438795b7b5de23f94f9f2d252f1ca51d4cac266ed7",
+      "initialization": "ir2",
+      "train_counter": 13800,
+      "validation_counter": 18000,
+      "last_logged_refit_iteration": 40,
+      "selected_iteration": 15,
+      "refit_rollouts": 4800
+    },
+    "cma_N20_hidden_c": {
+      "receipt": "cma_N20_hidden_c.json",
+      "receipt_sha256": "70a9defcdb2622943382cbc06953661f5ec49e9916e69ad1e57227d527888cb6",
+      "initialization": "out/fit_N20_hidden_h.npz",
+      "train_counter": 102800,
+      "validation_counter": 4000,
+      "generations": 18,
+      "population": 14,
+      "episodes_per_candidate": 400,
+      "optimizer_evaluations": 100800
+    },
+    "fit_N20_hidden_h": {
+      "receipt": "fit_N20_hidden_h.json",
+      "receipt_sha256": "b1bfcea18e7d3a630efc42f5b572be4e8ba55dbe817fc1cc4ad631b2bf2f9fa4",
+      "initialization": "out/fit_N20_full_sep2.npz",
+      "train_counter": 8840,
+      "validation_counter": 10000,
+      "last_logged_refit_iteration": 24,
+      "selected_iteration": 18,
+      "refit_rollouts": 3840
+    },
+    "cma_N50_full_c": {
+      "receipt": "cma_N50_full_c.json",
+      "receipt_sha256": "0bad11e25af292ccddfab3975f0d62b2f6f25ab698b00679697c53b491ff62fa",
+      "initialization": "out/fit_N50_full_sep2.npz",
+      "train_counter": 33928,
+      "validation_counter": 2000,
+      "generations": 14,
+      "population": 12,
+      "episodes_per_candidate": 196,
+      "optimizer_evaluations": 32928
+    },
+    "fit_N50_full_sep2": {
+      "receipt": "fit_N50_full_sep2.json",
+      "receipt_sha256": "1f32c3751fd02eac3dbdc8f8d57466f84e62937a5171553a663c573132a15c79",
+      "initialization": "out/fit_N50_full_a.npz",
+      "train_counter": 3344,
+      "validation_counter": 4000,
+      "last_logged_refit_iteration": 12,
+      "selected_iteration": 12,
+      "refit_rollouts": 1344
+    },
+    "fit_N50_full_a": {
+      "receipt": "fit_N50_full_a.json",
+      "receipt_sha256": "570426f40dc56ab14f7f77cf886183ce8931046cd920cb2a8ccd786d00741cc9",
+      "initialization": "ir2",
+      "train_counter": 5400,
+      "validation_counter": 6000,
+      "last_logged_refit_iteration": 25,
+      "selected_iteration": 15,
+      "refit_rollouts": 2400
+    },
+    "cma_N50_hidden_c": {
+      "receipt": "cma_N50_hidden_c.json",
+      "receipt_sha256": "587bf9b7d4346a8ff82ebdc35cad658c3a04714c8e8d494d9d4f2f6bb29be010",
+      "initialization": "out/fit_N50_hidden_h.npz",
+      "train_counter": 14824,
+      "validation_counter": 2000,
+      "generations": 9,
+      "population": 12,
+      "episodes_per_candidate": 128,
+      "optimizer_evaluations": 13824
+    },
+    "fit_N50_hidden_h": {
+      "receipt": "fit_N50_hidden_h.json",
+      "receipt_sha256": "1a1659d8276ac8b6c925a13d0aad17f1fca56083fd7401297e88a0649c8d6764",
+      "initialization": "out/fit_N50_full_sep2.npz",
+      "train_counter": 3844,
+      "validation_counter": 5000,
+      "last_logged_refit_iteration": 16,
+      "selected_iteration": 12,
+      "refit_rollouts": 1344
+    }
+  }
+}
