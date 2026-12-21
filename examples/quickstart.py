@@ -1,4 +1,4 @@
-"""Small end-to-end checks of the simulator and the stored policies on the held-out split 'test3'.
+"""Small end-to-end checks of the simulator and the stored policies on the held-out split 'test3' (or 'test4' with --split test4).
 
 Run from the repository root:
 
@@ -40,6 +40,7 @@ def main():
     ap.add_argument('--N', type=int, default=10); ap.add_argument('--obs', default='full', choices=('full', 'hidden'))
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--n', type=int, default=400)
     ap.add_argument('--probe', action='store_true'); ap.add_argument('--no-probe', action='store_true')
+    ap.add_argument('--split', default='test3', choices=('test3', 'test4'))
     a = ap.parse_args(); cell = f'N{a.N}_{a.obs}'
     if a.kind == 'b5':
         import final2 as F2
@@ -61,7 +62,9 @@ def main():
         ref = (os.path.join(ROOT, 'results', 'learned_arrays', f'{cell}_P3_no_probe.npz') if a.no_probe
                else os.path.join(ROOT, 'results', 'test3_arrays', f'{cell}_policy3.npz'))
     t0 = time.time()
-    arr = EV.run(NoClock(pol), a.N, a.obs, 0.0, split='test3', n=a.n)
+    if a.split == 'test4':                    # the fourth split keeps every array in one folder
+        ref = os.path.join(ROOT, 'experiments', 'test4', 'arrays', os.path.basename(ref))
+    arr = EV.run(NoClock(pol), a.N, a.obs, 0.0, split=a.split, n=a.n)
     r = arr['reward']
     print(f'{a.kind} {cell}: n={len(r)} mean reward per period {r.mean():.2f} (SE {r.std(ddof=1) / np.sqrt(len(r)):.2f}), {time.time() - t0:.1f} s')
     if os.path.exists(ref):

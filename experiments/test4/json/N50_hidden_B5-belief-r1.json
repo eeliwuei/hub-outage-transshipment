@@ -1,0 +1,34 @@
+{
+ "tag": "N50_hidden_B5-belief-r1",
+ "N": 50,
+ "obs": "hidden",
+ "kind": "B5-belief-r1",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 20647.355189913447,
+  "reward_se": 14.754635236205084,
+  "rev": 46087.6732,
+  "order": 20533.078809615385,
+  "hold": 1892.2965411538464,
+  "pen": 1807.16057,
+  "trans": 1207.7820893173243,
+  "fill_rate": 0.9622681523715413,
+  "cvar95_unmet20_over_mu": 3.4524135937052223,
+  "mean_unmet20_over_mu": 0.754643785441571,
+  "p_spell_loss_gt_mu": 0.9956,
+  "p_spell_se": 0.00046802024758295173,
+  "mu_net": 1842.0923118994492
+ },
+ "meta": {
+  "params": [
+   0.49074037038162516,
+   0.0
+  ],
+  "src": "round-1 B5_belief (S-HDPO v2 anchor)",
+  "train_episodes_total": 48500
+ },
+ "wall_s": 1810.0
+}

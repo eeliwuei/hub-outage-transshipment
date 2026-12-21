@@ -1,0 +1,29 @@
+{
+ "tag": "N20_hidden_policy3",
+ "N": 20,
+ "obs": "hidden",
+ "kind": "policy3",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 9076.170646776854,
+  "reward_se": 7.727579182877048,
+  "rev": 19682.624410000004,
+  "order": 8355.487621153847,
+  "hold": 1214.221613076923,
+  "pen": 451.65376,
+  "trans": 585.0907689923756,
+  "fill_rate": 0.9775679189397034,
+  "cvar95_unmet20_over_mu": 5.303856775230323,
+  "mean_unmet20_over_mu": 0.4486442078324253,
+  "p_spell_loss_gt_mu": 0.69225,
+  "p_spell_se": 0.0032638213035451357,
+  "mu_net": 774.3908495092787
+ },
+ "meta": {
+  "src": "cma_N20_hidden_c"
+ },
+ "wall_s": 1132.4
+}

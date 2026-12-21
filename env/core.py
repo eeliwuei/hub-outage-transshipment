@@ -46,12 +46,24 @@ STRESS_FAIL, STRESS_REC = 0.02, 0.10
 T_WARM, T_SCORE = 52, 260
 T = T_WARM + T_SCORE
 SIZE_LO, SIZE_HI = 0.5, 2.0                     # size factors s_i log-uniform on [0.5, 2]
+# ---- optional environment variant (variant.json in the repository root); without the file this is the base environment.
+# Keys: rec (recovery probability), cost (order cost), freight (multiplier on the lateral freight rate),
+# hubsize (stores per hub), loss_sd (multiplier on the supply-loss sd range), topo (k > 0 draws another network).
+HUBSIZE = 5
+VARIANT = {}
+_vf = os.path.join(HERE, '..', 'variant.json')
+if os.path.exists(_vf):
+    VARIANT = json.load(open(_vf))
+    REC = float(VARIANT.get('rec', REC)); COST = float(VARIANT.get('cost', COST))
+    CT_BASE = CT_BASE * float(VARIANT.get('freight', 1.0)); HUBSIZE = int(VARIANT.get('hubsize', HUBSIZE))
+    _m = int(VARIANT.get('loss_sd', 1)); LOSS = dict(lo=0, hi=10, slo=1 * _m, shi=3 * _m)
+TOPO = int(VARIANT.get('topo', 0))                # 0 = the base network; k > 0 = an independent draw of locations, sizes and hubs
 NS = (2, 5, 10, 20, 50)
 KFRACS = (0.0, 0.5)
 TAIL = 3                                        # spell = run of periods with >= 1 hub down, + TAIL periods
 MASTER = 20261129
 LINE_ID = 4242                                  # identifies this env family in all SeedSequences
-SPLIT_ID = {'train': 1, 'val': 2, 'test': 3, 'dev': 4, 'test2': 5, 'test3': 6}  # test2: round-2 fresh test split (2026-12-01), never used before round-2 finals
+SPLIT_ID = {'train': 1, 'val': 2, 'test': 3, 'dev': 4, 'test2': 5, 'test3': 6, 'test4': 7}  # test2: round-2 fresh test split (2026-12-01), never used before round-2 finals
 
 _reg = json.load(open(os.path.join(HERE, 'regimes.json')))
 P_REG = np.array(_reg['P_week']); P_REG = P_REG / P_REG.sum(1, keepdims=True)
@@ -72,7 +84,7 @@ class Net:
 
     def __init__(self, N):
         self.N = N
-        rng = np.random.default_rng(np.random.SeedSequence([MASTER, LINE_ID, 0, N]))
+        rng = np.random.default_rng(np.random.SeedSequence([MASTER, LINE_ID, 0, N] + ([TOPO] if TOPO else [])))
         self.loc = rng.random((N, 2))
         if N == 2:
             self.size = np.ones(2)
@@ -86,7 +98,7 @@ class Net:
         else:
             dbar = d[~np.eye(N, dtype=bool)].mean()
             self.CT = CT_BASE * (1 + d / dbar); np.fill_diagonal(self.CT, 0.0)
-            self.G = max(1, int(np.ceil(N / 5)))
+            self.G = max(1, int(np.ceil(N / HUBSIZE)))
             self.hub_loc, self.hub_of = _kmeans(self.loc, self.G, rng)
         self.mu = MU_BASE * self.size
         self.MUTOT = float(self.mu.sum())

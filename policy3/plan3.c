@@ -1,3 +1,6 @@
+#ifndef ORDCOST
+#define ORDCOST 10.0   /* unit order cost; set with -DORDCOST=... for the order-cost variants */
+#endif
 // policy3/plan3.c -- one planner step for a batch of states (kfrac = 0). See planner3.py docstring.
 // build: make (in this directory), or
 // gcc -O3 -march=native -ffast-math -fno-finite-math-only -shared -fPIC plan3.c -o libplan3.so -lm
@@ -101,9 +104,9 @@ i64 plan(int B, int N, int nE, int Y, int NG, const int *gidx, const int *I, con
       }
       double *Ki = Ka + (i64)i * Y, *Ui = Ub + (i64)i * Y, *vi = bv + (i64)i * Y; int *ii = bi + (i64)i * Y;
       double cur = -BIG; int ci = yy - 1; int L = LS[i];
-      for (int a = yy - 1; a >= 0; a--) { double w = Uc[a] - 10.0 * a; if (w >= cur) { cur = w; ci = a; } vi[a] = cur; ii[a] = ci; }
+      for (int a = yy - 1; a >= 0; a--) { double w = Uc[a] - ORDCOST * a; if (w >= cur) { cur = w; ci = a; } vi[a] = cur; ii[a] = ci; }
       for (int a = 0; a < yy; a++) {
-        Ui[a] = U[a]; double o = (a + L < yy) ? vi[a + L] + 10.0 * a : -BIG;
+        Ui[a] = U[a]; double o = (a + L < yy) ? vi[a + L] + ORDCOST * a : -BIG;
         Ki[a] = D[a] + (U[a] > o ? U[a] : o);
       }
       for (int a = yy; a < Y; a++) { Ki[a] = Ki[yy - 1] - 5.0 * (a - yy + 1); Ui[a] = U[yy - 1]; vi[a] = -BIG; ii[a] = yy - 1; }
@@ -115,12 +118,12 @@ i64 plan(int B, int N, int nE, int Y, int NG, const int *gidx, const int *I, con
       int yi = y[i], L = LS[i]; const double *Ui = Ub + (i64)i * Y, *vi = bv + (i64)i * Y; const int *ii = bi + (i64)i * Y;
       double best = Ui[yi]; int bq = 0;
       for (int qq = 1; qq < L; qq++) {
-        double v = -10.0 * qq; const double *w = Wu + ((i64)i * LSm + qq) * LSm;
+        double v = -ORDCOST * qq; const double *w = Wu + ((i64)i * LSm + qq) * LSm;
         for (int u = 0; u <= qq; u++) v += w[u] * Ui[yi + u < Y ? yi + u : Y - 1];
         if (v > best) { best = v; bq = qq; }
       }
       ord[s * N + i] = 0;
-      if (yi + L < Yi[i] && vi[yi + L] + 10.0 * yi > best) { bq = ii[yi + L] - yi; ord[s * N + i] = 1; }
+      if (yi + L < Yi[i] && vi[yi + L] + ORDCOST * yi > best) { bq = ii[yi + L] - yi; ord[s * N + i] = 1; }
       q[s * N + i] = bq;
     }
     // prices and marginal values

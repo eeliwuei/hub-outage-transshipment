@@ -1,0 +1,30 @@
+{
+ "tag": "N50_hidden_P3_no_probe",
+ "N": 50,
+ "obs": "hidden",
+ "kind": "P3_no_probe",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 20971.037474124867,
+  "reward_se": 18.094462059188388,
+  "rev": 46585.733425,
+  "order": 19773.040942307693,
+  "hold": 2165.9018076923076,
+  "pen": 1309.1003449999998,
+  "trans": 2366.652855875136,
+  "fill_rate": 0.972667190969144,
+  "cvar95_unmet20_over_mu": 4.326000107043778,
+  "mean_unmet20_over_mu": 0.546661130324278,
+  "p_spell_loss_gt_mu": 0.8736,
+  "p_spell_se": 0.002349771919017582,
+  "mu_net": 1842.0923118994492
+ },
+ "meta": {
+  "src": "cma_N50_hidden_c",
+  "ablation": "no_probe"
+ },
+ "wall_s": 7336.6
+}

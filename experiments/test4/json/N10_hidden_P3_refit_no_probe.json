@@ -1,0 +1,30 @@
+{
+ "tag": "N10_hidden_P3_refit_no_probe",
+ "N": 10,
+ "obs": "hidden",
+ "kind": "P3_refit_no_probe",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 3779.1843603012985,
+  "reward_se": 9.141158952496358,
+  "rev": 10013.142515000001,
+  "order": 4290.787646153845,
+  "hold": 830.1317042307692,
+  "pen": 774.460645,
+  "trans": 338.5781593140856,
+  "fill_rate": 0.9282082744875462,
+  "cvar95_unmet20_over_mu": 12.098173388372496,
+  "mean_unmet20_over_mu": 1.435992770299207,
+  "p_spell_loss_gt_mu": 0.8931,
+  "p_spell_se": 0.0021849160608384127,
+  "mu_net": 414.8620870620248
+ },
+ "meta": {
+  "src": "~/scv_route_a/envs/base/work/main/policy3/out/cma_N10_hidden_n.npz",
+  "probe": null
+ },
+ "wall_s": 83.9
+}

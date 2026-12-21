@@ -1,0 +1,31 @@
+{
+ "tag": "N20_hidden_shdpo2_probe_s1",
+ "N": 20,
+ "obs": "hidden",
+ "kind": "shdpo2_probe",
+ "seed": 1,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 8836.784307070797,
+  "reward_se": 8.201838118312509,
+  "rev": 19617.41713732173,
+  "order": 8550.435325000002,
+  "hold": 1158.0192593410698,
+  "pen": 516.8610326782734,
+  "trans": 555.3172132315856,
+  "fill_rate": 0.9743292991030393,
+  "cvar95_unmet20_over_mu": 5.526910112098819,
+  "mean_unmet20_over_mu": 0.5134169780085375,
+  "p_spell_loss_gt_mu": 0.7425,
+  "p_spell_se": 0.003091951731233108,
+  "mu_net": 774.3908495092787
+ },
+ "meta": {
+  "src": "shdpo2_s1+probe",
+  "rho": 0.3,
+  "tau": 0.1
+ },
+ "wall_s": 35.4
+}

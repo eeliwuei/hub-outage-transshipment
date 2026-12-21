@@ -1,0 +1,31 @@
+{
+ "tag": "N10_full_B5",
+ "N": 10,
+ "obs": "full",
+ "kind": "B5",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 4289.9001281632545,
+  "reward_se": 6.500511905522881,
+  "rev": 10085.54122,
+  "order": 4339.0850653846155,
+  "hold": 548.2785034615384,
+  "pen": 702.06194,
+  "trans": 206.21558299059197,
+  "fill_rate": 0.934919561872352,
+  "cvar95_unmet20_over_mu": 10.558477471442487,
+  "mean_unmet20_over_mu": 1.3017522280195857,
+  "p_spell_loss_gt_mu": 0.87445,
+  "p_spell_se": 0.002342996875097753,
+  "mu_net": 414.8620870620248
+ },
+ "meta": {
+  "params": null,
+  "src": "theory",
+  "train_episodes_total": 0
+ },
+ "wall_s": 22.0
+}

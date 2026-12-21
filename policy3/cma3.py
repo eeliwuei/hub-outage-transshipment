@@ -21,7 +21,7 @@ def build(x):
     for i in range(N):
         for e in range(kit.nE):
             zo = int(kit.zown[i, e]); k = np.exp(x[2 * r[e] + zo] + x[8] * (m[e] / G - 0.3)); c = np.exp(x[6 + zo])
-            s = np.interp(g / k, g[1:], sl0[i, e, 1:]); sl[i, e] = 9 + c * (s - 9); sl[i, e, 0] = 0
+            s = np.interp(g / k, g[1:], sl0[i, e, 1:]); sl[i, e] = (C.COST - C.HOLD) + c * (s - (C.COST - C.HOLD)); sl[i, e, 0] = 0
     v = np.cumsum(np.concatenate([np.zeros_like(sl[:, :, :1]), sl[:, :, 1:]], 2), 2)
     pr = dict(p0, rho=float(p0['rho'] * np.exp(x[10])), kappa=float(p0['kappa'] * np.exp(x[11] * 5))) if p0 else None
     pol = Planner(kit, v, a.obs, probe=pr); pol.ctm = float(np.exp(x[9])); return pol, sl, pr

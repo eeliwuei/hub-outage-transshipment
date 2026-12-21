@@ -1,0 +1,34 @@
+{
+ "tag": "N20_hidden_B5-belief",
+ "N": 20,
+ "obs": "hidden",
+ "kind": "B5-belief",
+ "seed": null,
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 8045.785749071065,
+  "reward_se": 10.670168971693743,
+  "rev": 19206.979779999998,
+  "order": 8887.782203846155,
+  "hold": 790.5372692307692,
+  "pen": 927.29839,
+  "trans": 555.5761678520123,
+  "fill_rate": 0.953944294294013,
+  "cvar95_unmet20_over_mu": 5.945960476590334,
+  "mean_unmet20_over_mu": 0.9211194247687285,
+  "p_spell_loss_gt_mu": 0.9496,
+  "p_spell_se": 0.0015469685373603365,
+  "mu_net": 774.3908495092787
+ },
+ "meta": {
+  "params": [
+   0.2192390002125738,
+   0.8985763452303133
+  ],
+  "src": "B5_belief2r_N20_k0.0.json",
+  "train_episodes_total": 194000
+ },
+ "wall_s": 11.2
+}

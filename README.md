@@ -1,8 +1,10 @@
-# Lateral transshipment and replenishment in freight networks with observed or inferred hub outages
+# Lateral transshipment, suspended ordering and probe orders in distribution networks with hidden hub outages
 
 Code, fitted model files and archived results for the manuscript
 
-> Chunjie Yan, Wei Liu, Seojin Jang. Lateral transshipment and replenishment in freight networks with observed or inferred hub outages. Manuscript under review, 2026.
+> Chunjie Yan, Wei Liu, Seojin Jang. Lateral transshipment, suspended ordering and probe orders in distribution networks with hidden hub outages. Manuscript, 2026.
+
+An earlier version of the manuscript had the title "Lateral transshipment and replenishment in freight networks with observed or inferred hub outages". Its result archive on the third held-out split is kept in `results/`.
 
 The study is a simulation of a distribution network with 10, 20 or 50 stores (plus a 2 store diagnostic) served by regional hubs whose outages persist over time. It compares:
 
@@ -10,6 +12,8 @@ The study is a simulation of a distribution network with 10, 20 or 50 stores (pl
 - tuned heuristic reference policies (B1 to B6 and their belief variants);
 - a learned policy, S-HDPO v2, trained by differentiable simulation;
 - information relaxation upper benchmarks.
+
+With hidden hub status, stores that are supplied by lateral transshipment stop ordering from their hub, so the hub's recovery goes unseen. The follow-up experiments in `experiments/` measure this wait and the gain from probe orders on a fourth held-out split, in 14 one-parameter environments and on 20 resampled networks, next to a single-hub model of the probe decision.
 
 Code identifiers use the working names of the project: the simulator family is `KimNet(N, obs, kfrac)`, stores are "retailers", `obs='full'` means visible hubs and `obs='hidden'` means hub status must be inferred, and the D2P planner is `policy3`.
 
@@ -28,7 +32,8 @@ Code identifiers use the working names of the project: the simulator family is `
 | `hbound/` | upper bounds for hidden hub policies (delay one information relaxation, Lagrangian, joint belief DP at 2 stores) |
 | `verdict/` | held out evaluation on the `test3` split (`eval_test3.py`) and the comparison statistics (`verdict3.py`) |
 | `models/` | description of the model files and where the code expects them |
-| `results/` | the published result archive: per episode arrays, JSON summaries, check scripts. Self contained, needs only NumPy. |
+| `experiments/` | single-hub probe model, mechanism, environment and topology experiments, per episode arrays of the fourth held-out split `test4`, and `check_tables.py`. See `experiments/README.md`. |
+| `results/` | the result archive of the third held-out split `test3`: per episode arrays, JSON summaries, check scripts. Self contained, needs only NumPy. |
 | `docs/` | experimental protocol with its dated deviation log (`DESIGN_MAIN.md`) and the method and result notes |
 | `examples/quickstart.py` | short runs of the simulator and the stored policies |
 
@@ -122,7 +127,9 @@ The evaluation used in the paper is `python verdict/eval_test3.py TAG N OBS KIND
 
 ## Paper tables and figures
 
-Every number in the paper's tables can be checked from `results/` without running the simulator. The last column names the code that produced the underlying arrays.
+The tables and figures of the current paper are listed in `experiments/README.md` and are recomputed by `python experiments/check_tables.py`.
+
+The table below covers the archive of the third held-out split in `results/`, which the paper reports in its appendix on the earlier protocol. Item numbers in this table follow the earlier version of the manuscript. Every number can be checked from `results/` without running the simulator. The last column names the code that produced the underlying arrays.
 
 | item | check script and data in `results/` | generating code |
 |---|---|---|
@@ -169,8 +176,8 @@ Apache License 2.0, see `LICENSE`. Copyright 2026 the authors.
 ## How to cite
 
 ```
-Yan, C., Liu, W., Jang, S. (2026). Lateral transshipment and replenishment in freight networks
-with observed or inferred hub outages. Manuscript under review.
+Yan, C., Liu, W., Jang, S. (2026). Lateral transshipment, suspended ordering and probe orders
+in distribution networks with hidden hub outages. Manuscript.
 ```
 
 ## Contact
