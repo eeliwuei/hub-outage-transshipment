@@ -29,7 +29,7 @@ Names of the environments: `rec005`, `rec020`, `rec030` set the recovery probabi
 | Table 6 and Figure 1, environments | `environments/*/exp1.json` |
 | Table 8 and Figure 2, topologies | `topologies/*/exp_test4.json`, `topologies/*/b6_tune.json` |
 | Tables 9 to 11, held-out comparison and reward accounts | `test4/arrays/` |
-| Table 12, benchmark gaps | upper benchmarks in `../results/context-v5-complete.json`, policy means from `test4/arrays/` |
+| Table A1 (Appendix A), benchmark gaps | upper benchmarks in `../results/context-v5-complete.json`, policy means from `test4/arrays/` |
 
 ## Running an environment variant
 
