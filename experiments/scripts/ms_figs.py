@@ -11,11 +11,13 @@ for e,l in envs:
 fig,ax=plt.subplots(1,2,figsize=(6.85,3.5),gridspec_kw={'width_ratios':[1.15,1]})
 y=np.arange(len(rows))[::-1]; g=np.array([r[1] for r in rows]); lo=np.array([r[2] for r in rows]); hi=np.array([r[3] for r in rows])
 ax[0].barh(y,g,xerr=[g-lo,hi-g],color='0.6',edgecolor='k',linewidth=0.5,error_kw=dict(lw=0.8,capsize=2))
-ax[0].set_yticks(y); ax[0].set_yticklabels([r[0] for r in rows],fontsize=8); ax[0].set_xlabel('Probe gain per period'); ax[0].set_title('a',loc='left',fontweight='bold')
+ax[0].set_yticks(y); ax[0].set_yticklabels(['%s  (%d)'%(r[0],i+1) for i,r in enumerate(rows)],fontsize=8); ax[0].set_xlabel('Probe gain per period'); ax[0].set_title('a',loc='left',fontweight='bold')
 w=np.array([r[4] for r in rows]); ax[1].scatter(w,g,s=18,color='k')
-for r in rows:
-    ax[1].annotate(r[0],(r[4],r[1]),fontsize=6,xytext=(3,2),textcoords='offset points')
-ax[1].set_xlabel('Wait after recovery without probes (periods)'); ax[1].set_ylabel('Probe gain per period'); ax[1].set_title('b',loc='left',fontweight='bold'); ax[1].set_xlim(0,8.6)
+# points carry the numbers shown next to the labels of panel a; offsets keep neighbouring numbers apart
+OFF={3:(-10,3),1:(-4,5),2:(5,-9),9:(-13,2),10:(-13,-2),11:(5,-8),12:(6,-2),6:(5,2)}
+for i,r in enumerate(rows):
+    ax[1].annotate(str(i+1),(r[4],r[1]),fontsize=7,xytext=OFF.get(i+1,(4,3)),textcoords='offset points')
+ax[1].set_xlabel('Wait after recovery\nwithout probes (periods)'); ax[1].set_ylabel('Probe gain per period'); ax[1].set_title('b',loc='left',fontweight='bold'); ax[1].set_xlim(0,8.6)
 print('corr gain vs wait', np.corrcoef(w,g)[0,1], 'spearman', np.corrcoef(np.argsort(np.argsort(w)),np.argsort(np.argsort(g)))[0,1])
 fig.tight_layout(); fig.savefig(O+'Fig1.pdf'); fig.savefig(O+'Fig1.png',dpi=200)
 fig,ax=plt.subplots(1,2,figsize=(6.85,3.0))
