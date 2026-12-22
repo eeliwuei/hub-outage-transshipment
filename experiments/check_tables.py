@@ -36,6 +36,19 @@ for N in (10, 20, 50):
     diff(R['hidden learned with probe'], R['hidden learned'], 'probe gain, learned policy')
     diff(R['hidden learned'], R['hidden B6-belief'], 'learned without probe - B6-belief')
 
+print('== mechanism: wait after a hub recovery, probe gain and payments to closed hubs (validation episodes)')
+for N in (10, 20):
+    c = json.load(open(os.path.join(HERE, 'mechanism', f'exp3_N{N}_val.json')))['cells']; p, q = c['probe_ship'], c['noprobe_ship']
+    print('   N = %d planner   wait without probe %.2f, with %.2f; gain %.1f; paid to closed hubs %.1f' % (
+        N, q['resume_delay_mean'], p['resume_delay_mean'], p['reward'] - q['reward'], p['order_down']))
+    c = json.load(open(os.path.join(HERE, 'mechanism', f'exp3b_N{N}_val.json')))['cells']
+    p = [c[f'learned_s{s}|probe|ship'] for s in range(5)]; q = [c[f'learned_s{s}|noprobe|ship'] for s in range(5)]
+    r = lambda v, d: f'{min(v):.{d}f} to {max(v):.{d}f}'
+    print('   N = %d learned   wait without probe %s, with %s; gain %s; paid to closed hubs %s' % (
+        N, r([x['resume_delay_mean'] for x in q], 2), r([x['resume_delay_mean'] for x in p], 2),
+        r([x['reward'] - y['reward'] for x, y in zip(p, q)], 0), r([x['order_down'] for x in p], 0)))
+    b = c['B6bel|probe|ship']; print('   N = %d B6-belief wait %.2f; paid to closed hubs %.1f' % (N, b['resume_delay_mean'], b['order_down']))
+
 print('== environments: probe gain against the planner refitted without the probe')
 for e in sorted(glob.glob(os.path.join(HERE, 'environments', '*'))):
     d = json.load(open(os.path.join(e, 'exp1.json'))); b = d['gain_vs_noprobe_refit']; c = d['cells']
