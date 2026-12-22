@@ -1,0 +1,18 @@
+train N10_hidden_ext_scaled0.01 2000 3952.2 8 s
+train N10_hidden_ext_scaled0.02 2000 3989.3 7 s
+train N10_hidden_ext_scaled0.05 2000 4047.5 5 s
+train N10_hidden_ext_scaled0.10 2000 4060.1 8 s
+train N10_hidden_ext_scaled0.15 2000 4048.7 7 s
+train N10_hidden_ext_scaled0.20 2000 4030.1 6 s
+train N10_hidden_ext_scaled0.30 2000 3985.8 7 s
+train N10_hidden_ext_scaled1.00 2000 3659.6 8 s
+train N20_hidden_ext_scaled0.01 2000 8801.6 164 s
+train N20_hidden_ext_scaled0.02 2000 8833.3 163 s
+train N20_hidden_ext_scaled0.05 2000 8850.4 161 s
+train N20_hidden_ext_scaled0.10 2000 8826.9 139 s
+train N20_hidden_ext_scaled0.15 2000 8788.1 143 s
+train N20_hidden_ext_scaled0.20 2000 8742.7 128 s
+train N20_hidden_ext_scaled0.30 2000 8648.5 147 s
+train N20_hidden_ext_scaled1.00 2000 7957.8 128 s
+mech10 0
+ALLDONE

@@ -1,0 +1,34 @@
+{
+ "tag": "N10_hidden_priced_A8",
+ "N": 10,
+ "obs": "hidden",
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 3769.5680010277056,
+  "reward_se": 9.086060850614444,
+  "rev": 10052.0034,
+  "order": 4354.182909615384,
+  "hold": 852.0805828846153,
+  "pen": 735.5997600000002,
+  "trans": 340.57214647229426,
+  "fill_rate": 0.9318106395749174,
+  "cvar95_unmet20_over_mu": 11.882763341695703,
+  "mean_unmet20_over_mu": 1.3639375273792405,
+  "p_spell_loss_gt_mu": 0.8878,
+  "p_spell_se": 0.0022317721748314765,
+  "mu_net": 414.8620870620248
+ },
+ "meta": {
+  "src": "~/scv_route_a/envs/priced10/work/main/policy3/out/cma_N10_hidden_A8.npz",
+  "probe": {
+   "rho": 0.229027209768676,
+   "kappa": 17.715740505889695,
+   "tau": 0.1,
+   "form": "all"
+  },
+  "ctm": 2.596233084849542
+ },
+ "wall_s": 37.6
+}

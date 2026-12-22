@@ -1,0 +1,118 @@
+{
+ "N": 10,
+ "n": 2000,
+ "split": "val",
+ "P2": "A8",
+ "best_probe": "V1",
+ "best_noprobe": "orig",
+ "cells": {
+  "archived_probe": {
+   "reward": 4124.8,
+   "order": 4281.0,
+   "trans": 254.0,
+   "pen": 641.3,
+   "order_down": 184.5,
+   "wait_mean": 0.01,
+   "wait_p90": 0.0,
+   "counted": 23475,
+   "censored": 25,
+   "wait_km52": 0.02
+  },
+  "archived_noprobe": {
+   "reward": 3699.3,
+   "order": 4258.4,
+   "trans": 437.0,
+   "pen": 867.5,
+   "order_down": 256.9,
+   "wait_mean": 5.98,
+   "wait_p90": 16.0,
+   "counted": 18286,
+   "censored": 5749,
+   "wait_km52": 7.94
+  },
+  "probe_orig": {
+   "reward": 4123.7,
+   "order": 4280.9,
+   "trans": 250.2,
+   "pen": 645.3,
+   "order_down": 185.7,
+   "wait_mean": 0.01,
+   "wait_p90": 0.0,
+   "counted": 23474,
+   "censored": 26,
+   "wait_km52": 0.02
+  },
+  "noprobe_orig": {
+   "reward": 3784.4,
+   "order": 4290.6,
+   "trans": 339.6,
+   "pen": 768.4,
+   "order_down": 255.7,
+   "wait_mean": 3.94,
+   "wait_p90": 10.0,
+   "counted": 19617,
+   "censored": 4236,
+   "wait_km52": 4.72
+  },
+  "probe_best": {
+   "reward": 4130.8,
+   "order": 4275.5,
+   "trans": 253.2,
+   "pen": 659.4,
+   "order_down": 182.8,
+   "wait_mean": 0.01,
+   "wait_p90": 0.0,
+   "counted": 23474,
+   "censored": 26,
+   "wait_km52": 0.02
+  },
+  "noprobe_best": {
+   "reward": 3784.4,
+   "order": 4290.6,
+   "trans": 339.6,
+   "pen": 768.4,
+   "order_down": 255.7,
+   "wait_mean": 3.94,
+   "wait_p90": 10.0,
+   "counted": 19617,
+   "censored": 4236,
+   "wait_km52": 4.72
+  },
+  "P1": {
+   "reward": 4074.9,
+   "order": 4245.6,
+   "trans": 251.1,
+   "pen": 696.9,
+   "order_down": 170.9,
+   "wait_mean": 0.32,
+   "wait_p90": 1.0,
+   "counted": 23145,
+   "censored": 384,
+   "wait_km52": 0.36
+  },
+  "P2": {
+   "reward": 3769.6,
+   "order": 4355.3,
+   "trans": 340.6,
+   "pen": 732.6,
+   "order_down": 277.8,
+   "wait_mean": 3.92,
+   "wait_p90": 9.0,
+   "counted": 19582,
+   "censored": 4278,
+   "wait_km52": 4.73
+  },
+  "hybrid": {
+   "reward": 4059.5,
+   "order": 4318.1,
+   "trans": 255.7,
+   "pen": 648.3,
+   "order_down": 216.0,
+   "wait_mean": 0.31,
+   "wait_p90": 1.0,
+   "counted": 23141,
+   "censored": 379,
+   "wait_km52": 0.35
+  }
+ }
+}

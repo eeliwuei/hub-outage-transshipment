@@ -1,0 +1,31 @@
+wall 80
+learned_s0 gain ship 375.0 +- 7.3 | noship 11.3 +- 1.2
+learned_s1 gain ship 439.3 +- 7.7 | noship 20.7 +- 1.4
+learned_s2 gain ship 347.8 +- 6.5 | noship 9.5 +- 1.0
+learned_s3 gain ship 414.6 +- 7.5 | noship 27.0 +- 1.8
+learned_s4 gain ship 446.5 +- 8.1 | noship 20.3 +- 1.7
+cell                            reward   delay     p90 ord_down    trans      pen up_noord
+learned_s0|noprobe|ship         8420.5    6.07    14.0    355.9    860.0    558.2    0.167
+learned_s0|noprobe|noship       3476.9    0.08     0.0    467.9      0.0   4226.1    0.017
+learned_s0|probe|ship           8795.5    0.23     1.0    367.5    547.7    466.2    0.008
+learned_s0|probe|noship         3488.2    0.03     0.0    478.3      0.0   4212.0    0.016
+learned_s1|noprobe|ship         8387.3    6.46    14.0    348.2    884.5    622.9    0.186
+learned_s1|noprobe|noship       3450.7    0.10     0.0    429.2      0.0   4348.3    0.011
+learned_s1|probe|ship           8826.6    0.23     1.0    360.3    557.5    519.7    0.006
+learned_s1|probe|noship         3471.4    0.04     0.0    443.6      0.0   4325.6    0.011
+learned_s2|noprobe|ship         8449.3    5.98    14.0    347.2    855.4    552.5    0.159
+learned_s2|noprobe|noship       3436.4    0.07     0.0    460.3      0.0   4284.8    0.009
+learned_s2|probe|ship           8797.2    0.23     1.0    364.4    541.9    482.5    0.004
+learned_s2|probe|noship         3445.9    0.03     0.0    470.8      0.0   4271.7    0.009
+learned_s3|noprobe|ship         8393.3    6.47    14.0    353.8    872.4    621.7    0.187
+learned_s3|noprobe|noship       3519.2    0.12     1.0    419.2      0.0   4283.3    0.021
+learned_s3|probe|ship           8808.0    0.24     1.0    359.3    533.8    531.3    0.007
+learned_s3|probe|noship         3546.2    0.05     0.0    431.9      0.0   4257.2    0.018
+learned_s4|noprobe|ship         8397.8    6.44    14.0    347.7    878.0    647.7    0.187
+learned_s4|noprobe|noship       3469.7    0.10     0.0    429.0      0.0   4362.9    0.026
+learned_s4|probe|ship           8844.3    0.23     1.0    357.4    550.2    542.5    0.009
+learned_s4|probe|noship         3490.0    0.04     0.0    441.1      0.0   4341.8    0.024
+anchor|noprobe|ship             8162.0    0.85     3.0    369.7    556.9   1050.1    0.000
+anchor|noprobe|noship           2625.1    0.03     0.0    505.7      0.0   4981.8    0.000
+B6bel|noprobe|ship              8537.8    0.22     1.0    476.9    531.0    637.3    0.000
+B6bel|noprobe|noship            3078.7    0.01     0.0    606.5      0.0   4479.3    0.000

@@ -1,0 +1,33 @@
+{
+ "tag": "N20_hidden_ext_mishaz0.5p",
+ "N": 20,
+ "obs": "hidden",
+ "split": "test4",
+ "n": 20000,
+ "test3": {
+  "n": 20000,
+  "reward": 9870.492318604853,
+  "reward_se": 4.569656293457157,
+  "rev": 19916.835890000002,
+  "order": 8343.855778846153,
+  "hold": 1107.749131153846,
+  "pen": 217.44227999999998,
+  "trans": 377.29638139514805,
+  "fill_rate": 0.989200393569411,
+  "cvar95_unmet20_over_mu": 2.966725098426207,
+  "mean_unmet20_over_mu": 0.21599337390632242,
+  "p_spell_loss_gt_mu": 0.43165,
+  "p_spell_se": 0.0035024316162291184,
+  "mu_net": 774.3908495092787
+ },
+ "meta": {
+  "src": "~/scv_route_a/envs/neutral20/work/main/policy3/out/cma_N20_hidden_Rp0.npz",
+  "probe": {
+   "rho": 0.46123461459694975,
+   "kappa": 2309814.7684395686,
+   "tau": 0.1
+  },
+  "ctm": 1.0788398025640946
+ },
+ "wall_s": 167.1
+}
