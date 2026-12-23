@@ -18,7 +18,7 @@ python experiments/check_tables.py
 | `refits/` | Four further fits of the planner with the probe rule (`p`) and four without it (`n`) at 10 and 20 stores, from starts that never used the rule: `R` the relaxation tables, `V` the tables fitted under visible hub status, followed by the fitting seed. Test arrays are `test4/arrays/*_neutral_*`. `fit_N*_full_sep2.npz` are the tables fitted under visible hub status from which the `V` fits start. |
 | `priced/` | Planner tables of the hub resumption policy, tuned from initial thresholds 0.8 (`A8`) and 0.5 (`A5`). Test arrays are `test4/arrays/*_priced_*`, where `P1` is the model-based probe on the tables of the first refit. |
 | `noship/` | Refits of the planner without lateral shipments (freight multiplied by 1,000), with (`Rp`) and without (`Rn`) the probe, two seeds, with test rewards and waits. |
-| `scaled_ordering/` | Planner tables of scaled ordering: no separate probe, every store on a suspected hub keeps ordering a tuned share of its open-hub order. The tuned share is `rho` in the stored `probe` entry. Test arrays are `test4/arrays/*_hybrid.npz`. |
+| `scaled_ordering/` | Scaled ordering in the original networks: no dedicated probe, every store on a suspected hub keeps ordering a tuned share of its open-hub order. Six fits per network (`H` from the best fit without the probe, `HR*` and `HV*` from the other fits without it, `Hn` from the first pair at 20 stores, `HVp1` and `HRp0` from the best fit with it). The tuned share is `rho` in the stored `probe` entry. `sel_orig_*.json` holds the training scores of the six fits and of 18 fixed-share candidates (`G`, then `n`, `c` or `b` for the tables of the best fit without the probe, the first fit with it or the best fit with it, then the share) and the selected policy. `stats_scaled_*.json` holds the contrasts on the fourth split and `added_units.txt` the units each rule adds. Test arrays are `test4/arrays/*_hybrid*.npz`. In each environment and topology folder, `cma_*_H` is the fit there, `scaled_ordering.json` the selection and result, and `scaled_ordering.npz` the per episode rewards. |
 | `sweeps/` | Training scores of the hub resumption threshold and of the untuned share, and the log of the runs behind `test4/arrays/*_ext_*`. |
 | `rollout/` | Rewards of the rollout policy on the first 400 test episodes at 10 stores. |
 | `figures/` | Figures 1 and 2 of the paper. |
@@ -28,20 +28,23 @@ Names of the environments: `rec005`, `rec020`, `rec030` set the recovery probabi
 
 ## Paper items
 
+Table and figure numbers with an S are in Online Resource 1.
+
 | item | files |
 |---|---|
 | Tables 1 and 2, single-hub model | `single_hub_model/probe_dp.py`, `single_hub_model/model_versions.py` |
-| Tables 4 and 5, mechanism and waiting times | `mechanism/exp3_*.json`, `mechanism/exp3c_*.json` |
-| Table 6, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
-| Tables 7 and 8, Figure 1, environments | `environments/*/exp1.json`, `environments/*/arrays.npz` |
-| Table 9, model versions against the simulation | `single_hub_model/out_versions.json` |
-| Table 10 and Figure 2, topologies | `topologies/*/exp_test4.json`, `topologies/*/b6_tune.json` |
-| Tables 11 and 12, held-out comparison | `test4/arrays/` |
-| Table 13, repeated refits | `refits/`, `test4/arrays/`, `test4/json/stats_exp34.json` |
-| Table 14, ways of testing a suspected hub | `scaled_ordering/`, `test4/arrays/*_hybrid.npz`, `*_ext_*`, `*_priced_*`, `test4/json/stats_review.json` |
-| Table 15, waits with censoring | `mechanism/wait_exp34_*.json` |
-| Table 16, wrong filter | `test4/arrays/*_ext_mis*` |
-| Table A1 (Appendix A), benchmark gaps | upper benchmarks in `../results/context-v5-complete.json`, policy means from `test4/arrays/` |
+| Table 3 and Table S1, waiting times and the archived planner | `mechanism/exp3_*.json`, `mechanism/exp3c_*.json`, `mechanism/wait_exp34_*.json` |
+| Table 4, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
+| Tables 5 and 6, Figure 1, environments | `environments/*/exp1.json`, `environments/*/arrays.npz`, `environments/*/scaled_ordering.*` |
+| Table 7, Figure S1 and Table S8, topologies | `topologies/*/exp_test4.json`, `topologies/*/b6_tune.json`, `topologies/*/scaled_ordering.*` |
+| Table 8 and Table S2, held-out comparison | `test4/arrays/` |
+| Table S3, repeated refits | `refits/`, `test4/arrays/`, `test4/json/stats_exp34.json` |
+| Table 9 and Table S9, ways of testing a suspected hub | `scaled_ordering/`, `test4/arrays/*_hybrid*.npz`, `*_ext_*`, `*_priced_*`, `test4/json/stats_review.json` |
+| Table 10, waits with censoring | `mechanism/wait_exp34_*.json`, `mechanism/wait_scaled_*.json` |
+| Table S4, model versions against the simulation | `single_hub_model/out_versions.json` |
+| Table S5, wrong filter | `test4/arrays/*_ext_mis*` |
+| Table S6, list of experiments and fitting budgets | this file |
+| Table S7, benchmark gaps | upper benchmarks in `../results/context-v5-complete.json`, policy means from `test4/arrays/` |
 
 Material moved out of the paper: `../docs/EARLIER_PROTOCOL.md` (earlier comparison set, criteria and transport study) and `../docs/REWARD_ACCOUNTS.md` (reward components of the planner against the tuned pooling rule).
 
@@ -60,10 +63,16 @@ The first episodes of the fourth split can be replayed against the arrays with t
 python examples/quickstart.py d2p --N 10 --obs hidden --n 200 --split test4
 ```
 
+Any fitted planner file runs with the probe entry stored in it, for example scaled ordering:
+
+```sh
+python examples/quickstart.py d2p --N 10 --obs hidden --n 200 --split test4 --table experiments/scaled_ordering/cma_N10_hidden_H.npz --array experiments/test4/arrays/N10_hidden_hybrid.npz
+```
+
 ## About `scripts/`
 
-These files are stored as they ran and are not adapted to this repository's layout. They expect a working tree `~/scv_route_a/work/main/` that contains the code folders of this repository (`env`, `baselines`, `baselines2`, `policy3`, `shdpo2`) and the scripts themselves in `route_a/`. `make_env.py` copies that tree once per environment and writes its `variant.json`. `run_env.sh` and `run_env2.sh` then fit the planner with and without the probe and evaluate (`exp1_eval.py`, `b6_tune.py`). `eval_test4.py` and `queue_test4.sh` produced the fourth split, `exp3_mech.py` and `exp3b_policies.py` the mechanism measurements, `tab*.py` and `ms_stats.py` the tables, and `ms_figs.py` the figures. `run_neutral.sh` and `eval_neutral.py` produced the repeated refits. `patch_priced.py` adds the two policies that price information to `planner3.py`, `run_priced.sh` tunes hub resumption, `eval_priced.py` and `wait_exp34.py` evaluate both, and `stats_exp34.py` computes the contrasts. `eval_ext.py` runs the variants of size and stores, the threshold sweep, the wrong filter and the second model-based probe. `patch_hybrid.py`, `run_hybrid.sh` and `eval_hybrid.py` cover scaled ordering, `run_nosh.sh`, `eval_nosh.py` and `exp1_nosh.py` the refits without shipments, `exp3c_policies.py` the learned policy without transport, `rollout_bench.py` the rollout policy, `mk_arrays.py` the per episode files of the environments and topologies, and `stats_review.py` and `paired_env.py` the contrasts. To rerun them, rebuild that layout or change the paths at the top of each script.
+These files are stored as they ran and are not adapted to this repository's layout. They expect a working tree `~/scv_route_a/work/main/` that contains the code folders of this repository (`env`, `baselines`, `baselines2`, `policy3`, `shdpo2`) and the scripts themselves in `route_a/`. `make_env.py` copies that tree once per environment and writes its `variant.json`. `run_env.sh` and `run_env2.sh` then fit the planner with and without the probe and evaluate (`exp1_eval.py`, `b6_tune.py`). `eval_test4.py` and `queue_test4.sh` produced the fourth split, `exp3_mech.py` and `exp3b_policies.py` the mechanism measurements, `tab*.py` and `ms_stats.py` the tables, and `ms_figs.py` the figures. `run_neutral.sh` and `eval_neutral.py` produced the repeated refits. `patch_priced.py` adds the two policies that price information to `planner3.py`, `run_priced.sh` tunes hub resumption, `eval_priced.py` and `wait_exp34.py` evaluate both, and `stats_exp34.py` computes the contrasts. `eval_ext.py` runs the variants of size and stores, the threshold sweep, the wrong filter and the second model-based probe. `patch_hybrid.py`, `run_hybrid.sh` and `eval_hybrid.py` cover scaled ordering, `run_nosh.sh`, `eval_nosh.py` and `exp1_nosh.py` the refits without shipments, `exp3c_policies.py` the learned policy without transport, `rollout_bench.py` the rollout policy, `mk_arrays.py` the per episode files of the environments and topologies, and `stats_review.py` and `paired_env.py` the contrasts. `hy_all.sh`, `hy_one.sh`, `hy_after.sh` and `hy_jobs.txt` ran the fits of scaled ordering in the 34 environments and topologies and the further fits in the original networks, `eval_hy.py` and `sel_hy.py` evaluated and selected, `sel_orig.py` did the selection in the original networks, and `eval_hybrid_fits.py`, `stats_scaled.py`, `wait_scaled.py` and `added_units_sel.py` the held-out rewards, contrasts, waits and added units. The policies that the patch scripts add are now part of `../policy3/planner3.py`: set `form` in the probe entry to `scaled`, `dp` (model-based probe) or `all` (hub resumption). The second model-based probe and the variants of size and stores remain in `eval_ext.py`. To rerun the scripts, rebuild that layout or change the paths at the top of each script.
 
 ## What was not run
 
-The planner without the probe was not refitted at 50 stores. The environment experiment used the planner only, and scaled ordering was run in the original networks only. The learned policy was not retrained outside the original networks. Payment on delivery and partial delivery from a closed hub were not simulated.
+The planner without the probe was not refitted at 50 stores. The environment experiment used the planner only. The learned policy was not retrained outside the original networks. Payment on delivery and partial delivery from a closed hub were not simulated.

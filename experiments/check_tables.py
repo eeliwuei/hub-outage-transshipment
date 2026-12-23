@@ -64,6 +64,17 @@ for N in (10, 20):
         c = json.load(open(os.path.join(HERE, 'noship', f'wait_N{N}_seed{s}.json')))['cells']['noprobe_refit']; print(f"   wait without shipments and probes, seed {s}: {c['resume_delay_mean']:.2f}")
     c = json.load(open(os.path.join(HERE, 'mechanism', f'wait_exp34_N{N}.json')))['cells']
     for t in ('probe_orig', 'hybrid', 'P1', 'noprobe_best', 'archived_noprobe'): print('   wait %-18s mean %.2f, restricted mean %.2f, censored %d, paid to closed hubs %.1f' % (t, c[t]['wait_mean'], c[t]['wait_km52'], c[t]['censored'], c[t]['order_down']))
+print('== scaled ordering: fits and selected policy in the original networks')
+for N in (10, 20):
+    d = json.load(open(os.path.join(HERE, 'scaled_ordering', f'stats_scaled_N{N}.json'))); sel = d['selected']; rule = L(f'N{N}_hidden_P3_refit'); tr0 = json.load(open(os.path.join(HERE, 'scaled_ordering', f'sel_orig_{N}.json')))['train']
+    print(f'   N = {N}, selected {sel}, highest training reward: {max(tr0, key=tr0.get) == sel}')
+    for t in dict.fromkeys(list(d['fits']) + [sel]):
+        x = L(f'N{N}_hidden_hybrid' + ('' if t == 'H' else '_' + t)); diff(rule, x, f'rule - scaled fit {t} ({x.mean():.1f})')
+    x = L(f'N{N}_hidden_hybrid' + ('' if sel == 'H' else '_' + sel)); diff(x, L(f'N{N}_hidden_' + {10: 'P3_refit_no_probe', 20: 'neutral_Rn0'}[N]), 'selected - best refit, no probe'); diff(L(f'N{N}_hidden_ext_one_mu'), x, 'one store, mean demand - selected')
+    c = json.load(open(os.path.join(HERE, 'mechanism', f'wait_scaled_N{N}.json')))['cells']['scaled_selected']; print('   wait mean %.2f, restricted mean %.2f, censored %d, paid to closed hubs %.1f' % (c['wait_mean'], c['wait_km52'], c['censored'], c['order_down']))
+print('== scaled ordering in the environments and topologies')
+for f in sorted(glob.glob(os.path.join(HERE, 'environments', '*', 'scaled_ordering.npz')) + glob.glob(os.path.join(HERE, 'topologies', '*', 'scaled_ordering.npz'))):
+    z = np.load(f); a, b, c = z['rule'], z['scaled'], z['noprobe']; diff(a, b, 'rule - scaled, %s (share recovered %.0f%%)' % (os.path.basename(os.path.dirname(f)), 100 * (b - c).mean() / (a - c).mean()))
 print('== rollout policy, first 400 episodes at 10 stores')
 for b in ('noprobe', 'rule'):
     x = np.load(os.path.join(HERE, 'rollout', f'rollout_N10_{b}_test4_M100_H25.npz'))['reward'].astype(float)

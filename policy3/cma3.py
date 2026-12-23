@@ -14,6 +14,7 @@ kn = list(z['knots']) if 'knots' in z.files and len(z['knots']) else None
 kit = Kit(N, lump, knots=kn); p0 = json.loads(a.probe) if a.probe else None
 G = kit.G; r = np.repeat(kit.ex.r, kit.nc); m = np.repeat(kit.ex.m, kit.nc); g = np.arange(kit.Y)
 dim = 10 + (2 if p0 else 0)
+CTM0 = float(z['ctm']) if p0 and p0.get('form') == 'scaled' and 'ctm' in z.files else 1.0   # scaled ordering keeps the transport multiplier of its start; the other fits start at 1
 
 
 def build(x):
@@ -24,7 +25,7 @@ def build(x):
             s = np.interp(g / k, g[1:], sl0[i, e, 1:]); sl[i, e] = (C.COST - C.HOLD) + c * (s - (C.COST - C.HOLD)); sl[i, e, 0] = 0
     v = np.cumsum(np.concatenate([np.zeros_like(sl[:, :, :1]), sl[:, :, 1:]], 2), 2)
     pr = dict(p0, rho=float(p0['rho'] * np.exp(x[10])), kappa=float(p0['kappa'] * np.exp(x[11] * 5))) if p0 else None
-    pol = Planner(kit, v, a.obs, probe=pr); pol.ctm = float(np.exp(x[9])); return pol, sl, pr
+    pol = Planner(kit, v, a.obs, probe=pr); pol.ctm = float(np.exp(x[9])) * CTM0; return pol, sl, pr
 
 
 name = f'cma_N{N}_{a.obs}_{a.tag}'; log = open(os.path.join(HERE, 'logs', name + '.log'), 'w'); t0 = time.time()

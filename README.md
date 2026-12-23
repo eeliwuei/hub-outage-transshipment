@@ -13,7 +13,7 @@ The study is a simulation of a distribution network with 10, 20 or 50 stores (pl
 - a learned policy, S-HDPO v2, trained by differentiable simulation;
 - information relaxation upper benchmarks.
 
-With hidden hub status, stores that are supplied by lateral transshipment stop ordering from their hub, so the hub's recovery goes unseen. The follow-up experiments in `experiments/` measure this wait and the gain from probe orders on a fourth held-out split, in 14 one-parameter environments and on 20 resampled networks, next to a single-hub model of the probe decision.
+With hidden hub status, stores that are supplied by lateral transshipment rarely order from their hub, so the hub's recovery goes unseen. The follow-up experiments in `experiments/` measure this wait and the gain from probe orders on a fourth held-out split, in 14 one-parameter environments and on 20 resampled networks, and compare the probe with a policy that keeps ordering a small share at every store (scaled ordering). A single-hub model of the probe decision goes with them.
 
 Code identifiers use the working names of the project: the simulator family is `KimNet(N, obs, kfrac)`, stores are "retailers", `obs='full'` means visible hubs and `obs='hidden'` means hub status must be inferred, and the D2P planner is `policy3`.
 

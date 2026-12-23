@@ -6,6 +6,7 @@ Run from the repository root:
     python examples/quickstart.py shdpo --N 10 --obs full --seed 0 --n 2000
     python examples/quickstart.py d2p   --N 10 --obs full --n 400
     python examples/quickstart.py d2p   --N 10 --obs hidden --n 400 [--no-probe]
+    python examples/quickstart.py d2p   --N 10 --obs hidden --n 200 --split test4 --table FILE.npz --array ARRAY.npz
     python examples/quickstart.py b6    --N 10 --obs hidden --n 2000
     python examples/quickstart.py shdpo --N 10 --obs hidden --seed 0 --n 2000 [--probe]
 
@@ -41,6 +42,8 @@ def main():
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--n', type=int, default=400)
     ap.add_argument('--probe', action='store_true'); ap.add_argument('--no-probe', action='store_true')
     ap.add_argument('--split', default='test3', choices=('test3', 'test4'))
+    ap.add_argument('--table', default='', help='d2p only: any fitted planner file (cma_*.npz), run with the probe entry stored in it')
+    ap.add_argument('--array', default='', help='archived array to compare with, used with --table')
     a = ap.parse_args(); cell = f'N{a.N}_{a.obs}'
     if a.kind == 'b5':
         import final2 as F2
@@ -61,8 +64,13 @@ def main():
         pol, _ = E3.build_policy(a.N, a.obs, 'P3_no_probe' if a.no_probe else 'policy3')
         ref = (os.path.join(ROOT, 'results', 'learned_arrays', f'{cell}_P3_no_probe.npz') if a.no_probe
                else os.path.join(ROOT, 'results', 'test3_arrays', f'{cell}_policy3.npz'))
+    if a.table:
+        import json, planner3 as P3
+        z = np.load(a.table); sl = z['sl'].astype(float); v = np.cumsum(np.concatenate([np.zeros_like(sl[:, :, :1]), sl[:, :, 1:]], 2), 2)
+        probe = json.loads(str(z['probe'])) if 'probe' in z.files and str(z['probe']) not in ('', 'null', 'None') else None
+        pol = P3.Planner(P3.Kit(a.N, bool(z['lump'])), v, a.obs, probe=probe); pol.ctm = float(z['ctm']); ref = a.array
     t0 = time.time()
-    if a.split == 'test4':                    # the fourth split keeps every array in one folder
+    if a.split == 'test4' and not a.table:                    # the fourth split keeps every array in one folder
         ref = os.path.join(ROOT, 'experiments', 'test4', 'arrays', os.path.basename(ref))
     arr = EV.run(NoClock(pol), a.N, a.obs, 0.0, split=a.split, n=a.n)
     r = arr['reward']

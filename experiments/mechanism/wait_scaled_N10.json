@@ -1,0 +1,35 @@
+{
+ "selected": "HVp1",
+ "N": 10,
+ "n": 2000,
+ "split": "val",
+ "P2": "A8",
+ "best_probe": "V1",
+ "best_noprobe": "orig",
+ "cells": {
+  "scaled_first": {
+   "reward": 4059.5,
+   "order": 4318.1,
+   "trans": 255.7,
+   "pen": 648.3,
+   "order_down": 216.0,
+   "wait_mean": 0.31,
+   "wait_p90": 1.0,
+   "counted": 23141,
+   "censored": 379,
+   "wait_km52": 0.35
+  },
+  "scaled_selected": {
+   "reward": 4061.0,
+   "order": 4320.1,
+   "trans": 261.9,
+   "pen": 658.7,
+   "order_down": 222.0,
+   "wait_mean": 0.27,
+   "wait_p90": 1.0,
+   "counted": 23194,
+   "censored": 323,
+   "wait_km52": 0.31
+  }
+ }
+}

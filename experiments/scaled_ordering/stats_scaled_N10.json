@@ -1,0 +1,75 @@
+{
+ "N": 10,
+ "selected": "HVp1",
+ "probe": {
+  "rho": 0.10253884663166375,
+  "kappa": 1.265809028355519,
+  "tau": 0.1,
+  "form": "scaled"
+ },
+ "reward": 4059.7236675967365,
+ "fits": {
+  "H": 4058.3985634246133,
+  "HRn0": 4020.0185684492126,
+  "HRn1": 4018.481655120908,
+  "HVn0": 4028.3558807598024,
+  "HVn1": 4023.9431796166027,
+  "HVp1": 4059.7236675967365
+ },
+ "first rule - selected": {
+  "diff": 66.7,
+  "ci": [
+   65.0,
+   68.4
+  ],
+  "pct": 1.64
+ },
+ "best rule - selected": {
+  "diff": 68.3,
+  "ci": [
+   66.7,
+   69.9
+  ],
+  "pct": 1.68
+ },
+ "selected - best no-probe": {
+  "diff": 280.5,
+  "ci": [
+   276.7,
+   284.4
+  ],
+  "pct": 7.42
+ },
+ "selected - B6-belief": {
+  "diff": 292.2,
+  "ci": [
+   288.9,
+   295.5
+  ],
+  "pct": 7.76
+ },
+ "one store mean demand - selected": {
+  "diff": 21.9,
+  "ci": [
+   20.4,
+   23.5
+  ],
+  "pct": 0.54
+ },
+ "model-based with recourse - selected": {
+  "diff": 14.1,
+  "ci": [
+   12.1,
+   15.9
+  ],
+  "pct": 0.35
+ },
+ "selected - first scaled fit": {
+  "diff": 1.3,
+  "ci": [
+   0.1,
+   2.6
+  ],
+  "pct": 0.03
+ }
+}
