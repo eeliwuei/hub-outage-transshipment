@@ -26,7 +26,7 @@ Code identifiers use the working names of the project: the simulator family is `
 | `baselines2/` | final heuristic references: B6, belief variants, tuning (`tune2.py`, `tune2b.py`), selection, final evaluation (`final2.py`, `final2b.py`), plain learned baselines D1 and P1 (`learners2.py`), tuned parameters in `out/tune/` |
 | `policy3/` | D2P planner: `planner3.py` with the C step `plan3.c`, value refit `fit3.py`, scale search `cma3.py`, selection `final3.py`, fitted value tables in `policy3/out/` |
 | `shdpo2/` | S-HDPO v2: model, training, evaluation, checkpoints in `shdpo2/ckpt/` |
-| `shdpo/` | S-HDPO v1, the earlier architecture compared in Appendix B of the paper |
+| `shdpo/` | S-HDPO v1, the earlier architecture, compared in `docs/EARLIER_PROTOCOL.md` |
 | `bounds/` | first round Lagrangian upper bound. `bounds2/ir2.py` starts from its multipliers. |
 | `bounds2/` | information relaxation bound with a dual penalty for visible hubs, exact and lattice DPs used to validate it |
 | `hbound/` | upper bounds for hidden hub policies (delay one information relaxation, Lagrangian, joint belief DP at 2 stores) |
@@ -39,7 +39,7 @@ Code identifiers use the working names of the project: the simulator family is `
 
 The code directories sit side by side because the scripts import each other through relative `sys.path` entries (`../env`, `../baselines`, and so on). Do not rename them.
 
-`baselines/`, `bounds/` and `shdpo/` are older code. They are kept for these reasons, found from the import graph: `baselines2/`, `shdpo2/` and `policy3/` import `filter.py`, `policies.py` and `tune_heur.py` from `baselines/`; `bounds2/ir2.py` and `bounds2/certify_grid.py` read the multipliers that `bounds/lagr.py` writes; `shdpo/` is the v1 model of Appendix B, and `shdpo2/r1_model.py` is its copy used as ablation R1.
+`baselines/`, `bounds/` and `shdpo/` are older code. They are kept for these reasons, found from the import graph: `baselines2/`, `shdpo2/` and `policy3/` import `filter.py`, `policies.py` and `tune_heur.py` from `baselines/`; `bounds2/ir2.py` and `bounds2/certify_grid.py` read the multipliers that `bounds/lagr.py` writes; `shdpo/` is the v1 model, and `shdpo2/r1_model.py` is its copy used as ablation R1.
 
 ## Requirements
 
@@ -129,7 +129,7 @@ The evaluation used in the paper is `python verdict/eval_test3.py TAG N OBS KIND
 
 The tables and figures of the current paper are listed in `experiments/README.md` and are recomputed by `python experiments/check_tables.py`.
 
-The table below covers the archive of the third held-out split in `results/`, which the paper reports in its appendix on the earlier protocol. Item numbers in this table follow the earlier version of the manuscript. Every number can be checked from `results/` without running the simulator. The last column names the code that produced the underlying arrays.
+The table below covers the archive of the third held-out split in `results/`, which `docs/EARLIER_PROTOCOL.md` describes. Item numbers in this table follow the earlier version of the manuscript. Every number can be checked from `results/` without running the simulator. The last column names the code that produced the underlying arrays.
 
 | item | check script and data in `results/` | generating code |
 |---|---|---|
