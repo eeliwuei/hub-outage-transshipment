@@ -14,6 +14,7 @@ python experiments/check_paper_tables.py
 | `mechanism/` | Waiting time between a hub's recovery and the first positive delivery from it, and payments to closed hubs, on 2,000 validation episodes at 10 stores and 1,000 at 20 stores. `exp3_*.json`: planner with and without the probe. `exp3c_*.json`: the five learned policies, their untrained anchor and B6-belief, with and without the probe and with transport switched on or off inside the policy. `exp3b_*.json` is an earlier version. **Its cells without shipments (`noship`) are invalid**: shipments were deleted after the policy had computed its orders, so it still ordered as if supplied. They are kept for the record and not used. `wait_exp34_*.json`: waits with the number of censored recoveries and Kaplan-Meier means restricted to 52 periods. |
 | `environments/<name>/` | The 14 one-parameter environments at 10 stores. `variant.json` is the change to the base environment and `exp1.json` the result on 2,000 validation episodes: planner with the probe, the same tables with the probe switched off, and the planner refitted without the probe. `cma_*_c` and `cma_*_n` are the two fitted tables and `arrays.npz` holds the per episode rewards, payments to closed hubs, freight and penalties. |
 | `topologies/<name>/` | 10 resampled networks at 10 stores (`t10_*`) and 10 at 20 stores (`t20_*`), plus the original 20 store network (`b20`). `cma_*_c` are the planner tables fitted with the probe and `cma_*_n` without it, `b6_tune.json` is B6-belief retuned on that network, and `exp_test4.json` the result on 2,000 episodes of the fourth split, with per episode values in `arrays.npz`. `base/` holds the two refitted tables of the original 10 store network. |
+| `further_networks/<name>/` | Ten 10-store networks added last. `h2_21` to `h2_25` have two stores per hub and `h1_21` to `h1_23` one, each on a topology not used before (fourth test split). `pen0` has no lost-sales penalty and `pod` is payment on delivery, where an order to a closed hub costs nothing (both validation episodes). `cma_*_c`, `_n` and `_H` are the fits with the probe rule, without tests and for the share of order. `result.json` holds the training scores of the candidates, the selection and the result on 2,000 episodes, `result.npz` the per episode rewards. Candidate names give the form, the tables (`n` or `c`) and the share. |
 | `test4/arrays/`, `test4/json/` | Per episode rewards, reward components and shortage windows of all policies on the fourth held-out split (20,000 episodes, original networks), with the run summaries. Learned policies have one file per fitting seed. `P3_refit` and `P3_refit_no_probe` are the planner refitted with and without the probe, available at 10 and 20 stores. |
 | `refits/` | Four further fits of the planner with the probe rule (`p`) and four without it (`n`) at 10 and 20 stores, from starts that never used the rule: `R` the relaxation tables, `V` the tables fitted under visible hub status, followed by the fitting seed. Test arrays are `test4/arrays/*_neutral_*`. `fit_N*_full_sep2.npz` are the tables fitted under visible hub status from which the `V` fits start. |
 | `priced/` | Planner tables of the hub resumption policy, tuned from initial thresholds 0.8 (`A8`) and 0.5 (`A5`). Test arrays are `test4/arrays/*_priced_*`, where `P1` is the model-based probe on the tables of the first refit. |
@@ -30,7 +31,7 @@ Names of the environments: `rec005`, `rec020`, `rec030` set the recovery probabi
 
 ## Paper items
 
-`python experiments/check_paper_tables.py` recomputes Tables 2 to 6 of the paper and Table S5 from the stored files. `check_tables.py` covers the older experiments, now mostly in Online Resource 1. Neither script covers the CVaR columns, the numerical upper estimates or the shipment-heuristic check.
+`python experiments/check_paper_tables.py` recomputes Tables 2 to 7 of the paper and Table S5 from the stored files. `check_tables.py` covers the older experiments, now mostly in Online Resource 1. Neither script covers the CVaR columns, the numerical upper estimates or the shipment-heuristic check.
 
 | item | files |
 |---|---|
@@ -39,25 +40,33 @@ Names of the environments: `rec005`, `rec020`, `rec030` set the recovery probabi
 | Table 3, ways of ordering from a suspected hub | `test4/arrays/`, `scaled_ordering/`, `share_of_demand/` |
 | Table 4 and Figure 1, environments | `environments/*/scaled_ordering.*`, `environments/*/share_of_demand*` |
 | Table 5 and the per-topology table | `topologies/*/scaled_ordering.*`, `topologies/*/share_of_demand.*`, `topologies/*/b6_tune.json` |
-| Table 6, waits with intervals | `mechanism/wait_ci_*.json` |
-| Table 7, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
+| Table 6, further networks | `further_networks/` |
+| Table 7, waits with intervals | `mechanism/wait_ci_*.json` |
+| Table 8, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
 | Online Resource 1: trigger | `sweeps/trigger_N10.json` |
 | Online Resource 1: fits and repeated refits | `scaled_ordering/`, `refits/`, `test4/json/` |
 | Online Resource 1: all policies, archived planner, wrong filter | `test4/arrays/`, `mechanism/exp3_*.json`, `test4/arrays/*_ext_mis*` |
 | Online Resource 1: earlier single-hub model and predictions | `single_hub_model/probe_dp.py`, `model_versions.py`, `out_versions.json` |
 
-The paper calls scaled ordering the share-of-order rule. The share-of-demand rule is `form = floor` in the code. `scripts/sel_floor.py` selects its share, `scripts/floor_fit.sh` and `sel_floorfit.py` fit it in full at several hub sizes, `scripts/gaps.py` counts how often the open-hub order is zero, `scripts/tau_sweep.py` varies the trigger and `scripts/wait_ci.py` gives the intervals of the waits.
+The paper calls scaled ordering the share-of-order rule. The share-of-demand rule is `form = floor` in the code. `scripts/sel_floor.py` selects its share, `scripts/floor_fit.sh` and `sel_floorfit.py` fit it in full at several hub sizes, `scripts/gaps.py` counts how often the open-hub order is zero, `scripts/tau_sweep.py` varies the trigger and `scripts/wait_ci.py` gives the intervals of the waits. `scripts/make_env2.py`, `new_chain.sh`, `new_all.sh` and `sel_new.py` built, fitted and evaluated the ten further networks. The first version of `sel_new.py` evaluated on the training episodes by mistake; the stored results come from the corrected version.
 
 Material moved out of the paper: `../docs/EARLIER_PROTOCOL.md` (earlier comparison set, criteria and transport study) and `../docs/REWARD_ACCOUNTS.md` (reward components of the planner against the tuned pooling rule).
 
 ## Running an environment variant
 
-The simulator reads an optional `variant.json` in the repository root (`env/core.py`). Without the file it is the base environment, and the archived arrays of all splits are reproduced unchanged. The keys are `rec`, `cost`, `freight`, `hubsize`, `loss_sd` and `topo`. A change of `cost` also needs the planner library built with the same value:
+The simulator reads an optional `variant.json` in the repository root (`env/core.py`). Without the file it is the base environment, and the archived arrays of all splits are reproduced unchanged. The keys are `rec`, `cost`, `freight`, `hubsize`, `loss_sd`, `topo`, `pen` (lost-sales penalty) and `pod` (1 for payment on delivery). A change of `cost` or `pod` also needs the planner library built with the same value:
 
 ```sh
 echo '{"cost": 20}' > variant.json
 make clean && make ORDCOST=20
 ```
+
+```sh
+echo '{"pod": 1}' > variant.json
+make clean && make POD=1
+```
+
+Remove `variant.json` and rebuild with `make clean && make` to return to the base environment.
 
 The first episodes of the fourth split can be replayed against the arrays with the base environment:
 
@@ -77,4 +86,4 @@ These files are stored as they ran and are not adapted to this repository's layo
 
 ## What was not run
 
-The planner without the probe was not refitted at 50 stores. The environment experiment used the planner only. The learned policy was not retrained outside the original networks. Payment on delivery and partial delivery from a closed hub were not simulated.
+The planner without the probe was not refitted at 50 stores. The environment experiment used the planner only. The learned policy was not retrained outside the original networks. Payment on delivery was run in the original 10-store network only, without a full fit of the share-of-demand rule. Partial refunds and partial delivery from a closed hub were not simulated.

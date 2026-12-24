@@ -48,13 +48,14 @@ T = T_WARM + T_SCORE
 SIZE_LO, SIZE_HI = 0.5, 2.0                     # size factors s_i log-uniform on [0.5, 2]
 # ---- optional environment variant (variant.json in the repository root); without the file this is the base environment.
 # Keys: rec (recovery probability), cost (order cost), freight (multiplier on the lateral freight rate),
-# hubsize (stores per hub), loss_sd (multiplier on the supply-loss sd range), topo (k > 0 draws another network).
+# hubsize (stores per hub), loss_sd (multiplier on the supply-loss sd range), topo (k > 0 draws another network),
+# pen (lost-sales penalty), pod (1: payment on delivery, an order to a closed hub costs nothing; build the planner with POD=1).
 HUBSIZE = 5
 VARIANT = {}
 _vf = os.path.join(HERE, '..', 'variant.json')
 if os.path.exists(_vf):
     VARIANT = json.load(open(_vf))
-    REC = float(VARIANT.get('rec', REC)); COST = float(VARIANT.get('cost', COST))
+    REC = float(VARIANT.get('rec', REC)); COST = float(VARIANT.get('cost', COST)); PEN = float(VARIANT.get('pen', PEN))
     CT_BASE = CT_BASE * float(VARIANT.get('freight', 1.0)); HUBSIZE = int(VARIANT.get('hubsize', HUBSIZE))
     _m = int(VARIANT.get('loss_sd', 1)); LOSS = dict(lo=0, hi=10, slo=1 * _m, shi=3 * _m)
 TOPO = int(VARIANT.get('topo', 0))                # 0 = the base network; k > 0 = an independent draw of locations, sizes and hubs
@@ -326,7 +327,7 @@ class VecEnv:
         D = ex.D[:, t]
         sold = np.minimum(D, A)
         unmet = D - sold
-        rev = PRICE * sold.sum(1); oc = COST * q.sum(1); hc = HOLD * I.sum(1); pc = PEN * unmet.sum(1)
+        rev = PRICE * sold.sum(1); oc = COST * (q * ~ex.down_i[:, t] if VARIANT.get('pod') else q).sum(1); hc = HOLD * I.sum(1); pc = PEN * unmet.sum(1)
         reward = rev - oc - hc - pc - trans
         usum = unmet.sum(1)
         if ex.down is not None:

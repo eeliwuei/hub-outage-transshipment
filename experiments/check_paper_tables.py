@@ -1,4 +1,4 @@
-"""Recompute Tables 2 to 7 of the paper and Tables S5 and S6 of Online Resource 1 from the stored files. Needs only NumPy.
+"""Recompute Tables 2 to 7 of the paper, with a pointer for Table 8, and Tables S5 and S6 of Online Resource 1 from the stored files. Needs only NumPy.
 Not covered here: Table 1 (run single_hub_model/hub_structure.py, about 20 s with 6 processes), and in Online Resource 1 the held-out tables of all policies, the archived planner,
 the repeated refits and the wrong filter (check_tables.py), the CVaR columns and the numerical upper estimates (../results/)."""
 import os, json, glob
@@ -27,7 +27,10 @@ for t in ('t10', 't20'):
     M = []
     for i in range(1, 11): r, n, s, d = pair(f'topologies/{t}_{i:02d}'); M.append([(r - n).mean(), (r - s).mean(), (r - d).mean()]); print(f'  {t}_{i:02d}', ci(r - n), ci(r - s), ci(r - d))
     M = np.array(M); print('   ', t, 'mean', M.mean(0).round(1), 'min', M.min(0).round(1), 'max', M.max(0).round(1))
-print('Table 6: waits')
+print('Table 6: further networks (probe rule minus no tests, share of order, share of demand)')
+for k in ('h2_21', 'h2_22', 'h2_23', 'h2_24', 'h2_25', 'h1_21', 'h1_22', 'h1_23', 'pen0', 'pod'):
+    a = np.load(P('further_networks', k, 'result.npz')); r = a['rule']; print(f'  {k:6s} no tests {a["noprobe"].mean():8.1f}', ci(r - a['noprobe']), ci(r - a['order']), ci(r - a['demand']), 'wait %.2f' % J('further_networks', k, 'result.json')['wait']['noprobe'])
+print('Table 7: waits')
 for N in (10, 20):
     for k, c in J('mechanism', f'wait_ci_N{N}.json')['cells'].items(): print(f'  N={N} {k:16s} mean {c["wait_mean"]:.2f} restricted {c["wait_km52"]:.2f} [{c["km_ci"][0]:.2f}, {c["km_ci"][1]:.2f}] paid to closed hubs {c["order_down"]:.1f}')
-print('Table 7: see the section "ways of testing a suspected hub" and "mechanism" of check_tables.py')
+print('Table 8: see the section "ways of testing a suspected hub" and "mechanism" of check_tables.py')

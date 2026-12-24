@@ -90,23 +90,29 @@ i64 plan(int B, int N, int nE, int Y, int NG, const int *gidx, const int *I, con
   int *bi = malloc(sizeof(int) * N * Y), *y = malloc(sizeof(int) * N), *out = malloc(sizeof(int) * N), *iw = malloc(sizeof(int) * 2 * N);
   double *wk = malloc(sizeof(double) * 8 * N); int *act = malloc(sizeof(int) * nE), *Iq = malloc(sizeof(int) * N);
   double *lam = malloc(sizeof(double) * Y);
-  i64 tot = 0;
+  i64 tot = 0; double ocv[256];
   for (int s = 0; s < B; s++) {
     for (int i = 0; i < N; i++) {
       const double *be = b + ((i64)s * NG + gidx[i]) * nE; int na = 0;
       for (int e = 0; e < nE; e++) if (be[e] > 1e-6) act[na++] = e;
-      int yy = Yi[i];
+      int yy = Yi[i]; double pup = 0;
       memset(D, 0, sizeof(double) * yy); memset(U, 0, sizeof(double) * yy); memset(Uc, 0, sizeof(double) * yy);
       for (int k = 0; k < na; k++) {
         int e = act[k]; double p = be[e]; const double *h = H + ((i64)i * nE + e) * Y, *hc = Hc + ((i64)i * nE + e) * Y;
         if (zown[i * nE + e]) { for (int a = 0; a < yy; a++) D[a] += p * h[a]; }
-        else { for (int a = 0; a < yy; a++) { U[a] += p * h[a]; Uc[a] += p * hc[a]; } }
+        else { pup += p; for (int a = 0; a < yy; a++) { U[a] += p * h[a]; Uc[a] += p * hc[a]; } }
       }
       double *Ki = Ka + (i64)i * Y, *Ui = Ub + (i64)i * Y, *vi = bv + (i64)i * Y; int *ii = bi + (i64)i * Y;
-      double cur = -BIG; int ci = yy - 1; int L = LS[i];
-      for (int a = yy - 1; a >= 0; a--) { double w = Uc[a] - ORDCOST * a; if (w >= cur) { cur = w; ci = a; } vi[a] = cur; ii[a] = ci; }
+      
+#ifdef POD
+      const double oc = ORDCOST * pup;   /* payment on delivery: a closed hub charges nothing */
+#else
+      const double oc = ORDCOST;
+#endif
+      ocv[i] = oc; double cur = -BIG; int ci = yy - 1; int L = LS[i];
+      for (int a = yy - 1; a >= 0; a--) { double w = Uc[a] - oc * a; if (w >= cur) { cur = w; ci = a; } vi[a] = cur; ii[a] = ci; }
       for (int a = 0; a < yy; a++) {
-        Ui[a] = U[a]; double o = (a + L < yy) ? vi[a + L] + ORDCOST * a : -BIG;
+        Ui[a] = U[a]; double o = (a + L < yy) ? vi[a + L] + oc * a : -BIG;
         Ki[a] = D[a] + (U[a] > o ? U[a] : o);
       }
       for (int a = yy; a < Y; a++) { Ki[a] = Ki[yy - 1] - 5.0 * (a - yy + 1); Ui[a] = U[yy - 1]; vi[a] = -BIG; ii[a] = yy - 1; }
@@ -118,12 +124,12 @@ i64 plan(int B, int N, int nE, int Y, int NG, const int *gidx, const int *I, con
       int yi = y[i], L = LS[i]; const double *Ui = Ub + (i64)i * Y, *vi = bv + (i64)i * Y; const int *ii = bi + (i64)i * Y;
       double best = Ui[yi]; int bq = 0;
       for (int qq = 1; qq < L; qq++) {
-        double v = -ORDCOST * qq; const double *w = Wu + ((i64)i * LSm + qq) * LSm;
+        double v = -ocv[i] * qq; const double *w = Wu + ((i64)i * LSm + qq) * LSm;
         for (int u = 0; u <= qq; u++) v += w[u] * Ui[yi + u < Y ? yi + u : Y - 1];
         if (v > best) { best = v; bq = qq; }
       }
       ord[s * N + i] = 0;
-      if (yi + L < Yi[i] && vi[yi + L] + ORDCOST * yi > best) { bq = ii[yi + L] - yi; ord[s * N + i] = 1; }
+      if (yi + L < Yi[i] && vi[yi + L] + ocv[i] * yi > best) { bq = ii[yi + L] - yi; ord[s * N + i] = 1; }
       q[s * N + i] = bq;
     }
     // prices and marginal values
