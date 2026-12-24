@@ -1,0 +1,14 @@
+{
+ "policy": "refit",
+ "episodes": 1000,
+ "scored": {
+  "store_zero": 0.07825081767265181,
+  "all_stores_zero": 0.04550450648494175,
+  "hub_periods": 131921
+ },
+ "all": {
+  "store_zero": 0.07821162098426566,
+  "all_stores_zero": 0.04550693098630543,
+  "hub_periods": 155317
+ }
+}

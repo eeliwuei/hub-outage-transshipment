@@ -220,6 +220,7 @@ class Planner:
         if p.get('form') == 'dp': return self.priced_probe(q)
         if p.get('form') == 'all': return self.priced_resume(q)
         if p.get('form') == 'scaled': return self.scaled_orders(q)
+        if p.get('form') == 'floor': return self.floor_orders(q)
         for g, (m, j) in enumerate(self.pj):
             qp = float(np.ceil(p['rho'] * kit.LS[j])); pd = self.pdh[:, g]
             inf = (q[:, m] >= np.ceil(p['rho'] * kit.LS[m])[None]).any(1)
@@ -248,6 +249,14 @@ class Planner:
             qo, _ = self._plan(np.ascontiguousarray(np.rint(self.Icur[go]).astype(np.int32)), b, None, False)
             q[np.ix_(go, m)] = np.maximum(q[np.ix_(go, m)], np.ceil(p['rho'] * (1 - pd[go])[:, None] * qo[:, m]))
         self.lam, self.attr, self.orf, self.acc = keep
+        return q
+
+    def floor_orders(self, q):
+        """no separate probe: every store on a suspected hub orders at least a share rho (1 - P(down)) of its mean demand"""
+        kit = self.kit; p = self.probe; q0 = q.copy(); mu = np.asarray(kit.nt.mu, float)
+        for g, (m, j) in enumerate(self.pj):
+            pd = self.pdh[:, g]; go = np.nonzero(~(q0[:, m] >= np.ceil(0.5 * kit.LS[m])[None]).any(1) & (pd > p['tau']))[0]
+            if len(go): q[np.ix_(go, m)] = np.maximum(q[np.ix_(go, m)], np.ceil(p['rho'] * (1 - pd[go])[:, None] * mu[m][None]))
         return q
 
     def priced_resume(self, q):

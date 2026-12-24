@@ -1,0 +1,1029 @@
+[
+ {
+  "name": "Base",
+  "theta": 0.808,
+  "pbar": 0.231,
+  "return_bound": 0.96,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": [
+   0.808,
+   0.883,
+   true
+  ],
+  "small": [
+   0.884,
+   0.989,
+   true
+  ],
+  "q": 13,
+  "wait_current": 2,
+  "wait_all": 1,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 5476.8,
+  "g_one": 48.8,
+  "g_small": 6.8,
+  "g_old": 55.6,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": [
+    0.808,
+    0.953,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "n=1",
+  "theta": 0.808,
+  "pbar": 0.231,
+  "return_bound": 0.891,
+  "all_until": [
+   0.0,
+   0.849,
+   true
+  ],
+  "one": null,
+  "small": [
+   0.941,
+   0.945,
+   true
+  ],
+  "q": 1,
+  "wait_current": 2,
+  "wait_all": 1,
+  "wait_one": 1,
+  "wait_small": 1,
+  "v_all": 1095.4,
+  "g_one": 0.0,
+  "g_small": 0.0,
+  "g_old": 0.0,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1
+   ],
+   "all_region": null,
+   "one_region": [
+    0.0,
+    0.849,
+    true
+   ],
+   "all_below_theta": false,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "n=2",
+  "theta": 0.808,
+  "pbar": 0.231,
+  "return_bound": 0.924,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": [
+   0.808,
+   0.877,
+   true
+  ],
+  "small": [
+   0.877,
+   0.974,
+   false
+  ],
+  "q": 12,
+  "wait_current": 2,
+  "wait_all": 1,
+  "wait_one": 1,
+  "wait_small": 0,
+  "v_all": 2190.7,
+  "g_one": 1.1,
+  "g_small": 6.1,
+  "g_old": 7.2,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    2
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": [
+    0.808,
+    0.895,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "n=10",
+  "theta": 0.808,
+  "pbar": 0.231,
+  "return_bound": 0.978,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": [
+   0.808,
+   0.888,
+   true
+  ],
+  "small": [
+   0.888,
+   0.994,
+   true
+  ],
+  "q": 14,
+  "wait_current": 2,
+  "wait_all": 1,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 10953.7,
+  "g_one": 133.5,
+  "g_small": 4.9,
+  "g_old": 138.4,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    10
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": [
+    0.808,
+    0.976,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "r=0.05",
+  "theta": 0.808,
+  "pbar": 0.375,
+  "return_bound": 0.96,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": [
+   0.808,
+   0.883,
+   true
+  ],
+  "small": [
+   0.884,
+   0.989,
+   true
+  ],
+  "q": 12,
+  "wait_current": 4,
+  "wait_all": 2,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 4544.2,
+  "g_one": 90.2,
+  "g_small": 42.8,
+  "g_old": 133.0,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": [
+    0.808,
+    0.953,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "r=0.20",
+  "theta": 0.808,
+  "pbar": 0.13,
+  "return_bound": 0.96,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": null,
+  "small": null,
+  "q": null,
+  "wait_current": 0,
+  "wait_all": 0,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 6201.5,
+  "g_one": 0.0,
+  "g_small": 0.0,
+  "g_old": 0.0,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": null,
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "c_o=5",
+  "theta": 0.904,
+  "pbar": 0.231,
+  "return_bound": 0.982,
+  "all_until": [
+   0.0,
+   0.903,
+   true
+  ],
+  "one": null,
+  "small": null,
+  "q": null,
+  "wait_current": 0,
+  "wait_all": 0,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 6256.7,
+  "g_one": 0.0,
+  "g_small": 0.0,
+  "g_old": 0.0,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.903,
+    true
+   ],
+   "one_region": null,
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "c_o=20",
+  "theta": 0.615,
+  "pbar": 0.231,
+  "return_bound": 0.901,
+  "all_until": [
+   0.0,
+   0.615,
+   true
+  ],
+  "one": [
+   0.616,
+   0.763,
+   true
+  ],
+  "small": [
+   0.763,
+   0.972,
+   true
+  ],
+  "q": 12,
+  "wait_current": 4,
+  "wait_all": 2,
+  "wait_one": 1,
+  "wait_small": 0,
+  "v_all": 3979.9,
+  "g_one": 106.4,
+  "g_small": 45.5,
+  "g_old": 151.9,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.615,
+    true
+   ],
+   "one_region": [
+    0.616,
+    0.892,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no penalty",
+  "theta": 0.615,
+  "pbar": 0.231,
+  "return_bound": 0.901,
+  "all_until": [
+   0.0,
+   0.615,
+   true
+  ],
+  "one": [
+   0.616,
+   0.753,
+   true
+  ],
+  "small": [
+   0.754,
+   0.972,
+   true
+  ],
+  "q": 12,
+  "wait_current": 4,
+  "wait_all": 2,
+  "wait_one": 1,
+  "wait_small": 0,
+  "v_all": 1989.9,
+  "g_one": 53.2,
+  "g_small": 23.4,
+  "g_old": 76.6,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.615,
+    true
+   ],
+   "one_region": [
+    0.616,
+    0.892,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "loss x4",
+  "theta": 0.808,
+  "pbar": 0.231,
+  "return_bound": 0.96,
+  "all_until": [
+   0.0,
+   0.807,
+   true
+  ],
+  "one": [
+   0.808,
+   0.918,
+   true
+  ],
+  "small": [
+   0.919,
+   0.994,
+   true
+  ],
+  "q": 10,
+  "wait_current": 2,
+  "wait_all": 1,
+  "wait_one": 0,
+  "wait_small": 0,
+  "v_all": 5476.8,
+  "g_one": 48.8,
+  "g_small": 0.0,
+  "g_old": 35.7,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.807,
+    true
+   ],
+   "one_region": [
+    0.808,
+    0.953,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "recourse f=2",
+  "theta": 0.167,
+  "pbar": 0.231,
+  "return_bound": 0.503,
+  "all_until": [
+   0.0,
+   0.167,
+   true
+  ],
+  "one": [
+   0.167,
+   0.397,
+   true
+  ],
+  "small": [
+   0.398,
+   0.803,
+   true
+  ],
+  "q": 12,
+  "wait_current": "never",
+  "wait_all": 9,
+  "wait_one": 4,
+  "wait_small": 2,
+  "v_all": 180.6,
+  "g_one": 22.5,
+  "g_small": 7.3,
+  "g_old": 29.7,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.167,
+    true
+   ],
+   "one_region": [
+    0.167,
+    0.666,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "recourse f=4",
+  "theta": 0.286,
+  "pbar": 0.231,
+  "return_bound": 0.685,
+  "all_until": [
+   0.0,
+   0.286,
+   true
+  ],
+  "one": [
+   0.286,
+   0.502,
+   true
+  ],
+  "small": [
+   0.503,
+   0.898,
+   true
+  ],
+  "q": 12,
+  "wait_current": 18,
+  "wait_all": 6,
+  "wait_one": 2,
+  "wait_small": 1,
+  "v_all": 427.5,
+  "g_one": 33.5,
+  "g_small": 11.2,
+  "g_old": 44.7,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.286,
+    true
+   ],
+   "one_region": [
+    0.286,
+    0.764,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "recourse f=8",
+  "theta": 0.444,
+  "pbar": 0.231,
+  "return_bound": 0.818,
+  "all_until": [
+   0.0,
+   0.444,
+   true
+  ],
+  "one": [
+   0.445,
+   0.626,
+   true
+  ],
+  "small": [
+   0.626,
+   0.946,
+   true
+  ],
+  "q": 10,
+  "wait_current": 9,
+  "wait_all": 4,
+  "wait_one": 1,
+  "wait_small": 0,
+  "v_all": 939.9,
+  "g_one": 45.4,
+  "g_small": 16.1,
+  "g_old": 61.5,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.444,
+    true
+   ],
+   "one_region": [
+    0.445,
+    0.838,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "recourse f=16",
+  "theta": 0.615,
+  "pbar": 0.231,
+  "return_bound": 0.901,
+  "all_until": [
+   0.0,
+   0.615,
+   true
+  ],
+  "one": [
+   0.616,
+   0.753,
+   true
+  ],
+  "small": [
+   0.754,
+   0.972,
+   true
+  ],
+  "q": 12,
+  "wait_current": 4,
+  "wait_all": 2,
+  "wait_one": 1,
+  "wait_small": 0,
+  "v_all": 1989.9,
+  "g_one": 53.2,
+  "g_small": 23.4,
+  "g_old": 76.6,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.615,
+    true
+   ],
+   "one_region": [
+    0.616,
+    0.892,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=2",
+  "theta": 0.038,
+  "pbar": 0.231,
+  "return_bound": 0.077,
+  "all_until": [
+   0.0,
+   0.038,
+   true
+  ],
+  "one": [
+   0.038,
+   0.076,
+   true
+  ],
+  "small": [
+   0.077,
+   0.638,
+   true
+  ],
+  "q": 13,
+  "wait_current": "never",
+  "wait_all": "never",
+  "wait_one": 17,
+  "wait_small": 4,
+  "v_all": 19.4,
+  "g_one": 17.9,
+  "g_small": 14.6,
+  "g_old": 32.5,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.038,
+    true
+   ],
+   "one_region": [
+    0.038,
+    0.3,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=4",
+  "theta": 0.077,
+  "pbar": 0.231,
+  "return_bound": 0.251,
+  "all_until": [
+   0.0,
+   0.076,
+   true
+  ],
+  "one": [
+   0.077,
+   0.118,
+   true
+  ],
+  "small": [
+   0.119,
+   0.859,
+   true
+  ],
+  "q": 13,
+  "wait_current": "never",
+  "wait_all": 15,
+  "wait_one": 7,
+  "wait_small": 1,
+  "v_all": 219.7,
+  "g_one": 56.1,
+  "g_small": 42.3,
+  "g_old": 98.4,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.076,
+    true
+   ],
+   "one_region": [
+    0.077,
+    0.503,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=8",
+  "theta": 0.154,
+  "pbar": 0.231,
+  "return_bound": 0.475,
+  "all_until": [
+   0.0,
+   0.153,
+   true
+  ],
+  "one": [
+   0.154,
+   0.2,
+   true
+  ],
+  "small": [
+   0.2,
+   0.939,
+   true
+  ],
+  "q": 10,
+  "wait_current": "never",
+  "wait_all": 9,
+  "wait_one": 4,
+  "wait_small": 0,
+  "v_all": 699.0,
+  "g_one": 93.2,
+  "g_small": 69.3,
+  "g_old": 162.5,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.153,
+    true
+   ],
+   "one_region": [
+    0.154,
+    0.651,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=16",
+  "theta": 0.308,
+  "pbar": 0.231,
+  "return_bound": 0.708,
+  "all_until": [
+   0.0,
+   0.307,
+   true
+  ],
+  "one": [
+   0.308,
+   0.363,
+   true
+  ],
+  "small": [
+   0.363,
+   0.971,
+   true
+  ],
+  "q": 12,
+  "wait_current": 16,
+  "wait_all": 5,
+  "wait_one": 2,
+  "wait_small": 0,
+  "v_all": 1740.8,
+  "g_one": 127.3,
+  "g_small": 91.4,
+  "g_old": 218.7,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    5
+   ],
+   "all_region": [
+    0.0,
+    0.307,
+    true
+   ],
+   "one_region": [
+    0.308,
+    0.776,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=4 n=1",
+  "theta": 0.077,
+  "pbar": 0.231,
+  "return_bound": 0.118,
+  "all_until": [
+   0.0,
+   0.117,
+   true
+  ],
+  "one": null,
+  "small": [
+   0.118,
+   0.649,
+   true
+  ],
+  "q": 13,
+  "wait_current": "never",
+  "wait_all": 15,
+  "wait_one": 15,
+  "wait_small": 4,
+  "v_all": 43.9,
+  "g_one": 0.0,
+  "g_small": 14.1,
+  "g_old": 14.1,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1
+   ],
+   "all_region": null,
+   "one_region": [
+    0.0,
+    0.315,
+    true
+   ],
+   "all_below_theta": false,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=4 n=2",
+  "theta": 0.077,
+  "pbar": 0.231,
+  "return_bound": 0.155,
+  "all_until": [
+   0.0,
+   0.076,
+   true
+  ],
+  "one": [
+   0.077,
+   0.118,
+   true
+  ],
+  "small": [
+   0.118,
+   0.82,
+   false
+  ],
+  "q": 13,
+  "wait_current": "never",
+  "wait_all": 15,
+  "wait_one": 11,
+  "wait_small": 2,
+  "v_all": 87.9,
+  "g_one": 11.2,
+  "g_small": 23.0,
+  "g_old": 34.2,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    2
+   ],
+   "all_region": [
+    0.0,
+    0.076,
+    true
+   ],
+   "one_region": [
+    0.077,
+    0.384,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ },
+ {
+  "name": "no recourse f=4 n=10",
+  "theta": 0.077,
+  "pbar": 0.231,
+  "return_bound": 0.37,
+  "all_until": [
+   0.0,
+   0.076,
+   true
+  ],
+  "one": [
+   0.077,
+   0.119,
+   true
+  ],
+  "small": [
+   0.12,
+   0.919,
+   true
+  ],
+  "q": 1,
+  "wait_current": "never",
+  "wait_all": 15,
+  "wait_one": 5,
+  "wait_small": 0,
+  "v_all": 439.4,
+  "g_one": 144.6,
+  "g_small": 64.4,
+  "g_old": 209.0,
+  "check": {
+   "convex": true,
+   "decreasing": true,
+   "only_1_or_n": [
+    0,
+    1,
+    10
+   ],
+   "all_region": [
+    0.0,
+    0.076,
+    true
+   ],
+   "one_region": [
+    0.077,
+    0.6,
+    true
+   ],
+   "all_below_theta": true,
+   "one_above_theta": true
+  }
+ }
+]

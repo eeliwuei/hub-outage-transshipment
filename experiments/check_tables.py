@@ -49,7 +49,7 @@ for N in (10, 20, 50):
     diff(R['hidden learned with probe'], R['hidden learned'], 'probe gain, learned policy')
     diff(R['hidden learned'], R['hidden B6-belief'], 'learned without probe - B6-belief')
 
-print('== ways of testing a suspected hub (first refit with the rule minus each alternative)')
+print('== ways of testing a suspected hub (first refit with the rule minus each alternative; hybrid is the FIRST share-of-order fit, not the policy reported in the paper, see check_paper_tables.py)')
 for N in (10, 20):
     rule = L(f'N{N}_hidden_P3_refit'); nop = L(f'N{N}_hidden_' + {10: 'P3_refit_no_probe', 20: 'neutral_Rn0'}[N]); best = L(f'N{N}_hidden_' + {10: 'neutral_Vp1', 20: 'neutral_Rp0'}[N])
     print(f' N = {N}')

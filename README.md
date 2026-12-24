@@ -1,10 +1,10 @@
-# Lateral transshipment, suspended ordering and probe orders in distribution networks with hidden hub outages
+# Small test orders and hidden hub recovery in distribution networks with lateral transshipment
 
 Code, fitted model files and archived results for the manuscript
 
-> Chunjie Yan, Wei Liu, Seojin Jang. Lateral transshipment, suspended ordering and probe orders in distribution networks with hidden hub outages. Manuscript, 2026.
+> Chunjie Yan, Wei Liu, Seojin Jang. Small test orders and hidden hub recovery in distribution networks with lateral transshipment. Manuscript, 2026.
 
-An earlier version of the manuscript had the title "Lateral transshipment and replenishment in freight networks with observed or inferred hub outages". Its result archive on the third held-out split is kept in `results/`.
+Earlier versions of the manuscript had the titles "Lateral transshipment and replenishment in freight networks with observed or inferred hub outages" and "Lateral transshipment, suspended ordering and probe orders in distribution networks with hidden hub outages". Its result archive on the third held-out split is kept in `results/`.
 
 The study is a simulation of a distribution network with 10, 20 or 50 stores (plus a 2 store diagnostic) served by regional hubs whose outages persist over time. It compares:
 
@@ -13,7 +13,7 @@ The study is a simulation of a distribution network with 10, 20 or 50 stores (pl
 - a learned policy, S-HDPO v2, trained by differentiable simulation;
 - information relaxation upper benchmarks.
 
-With hidden hub status, stores that are supplied by lateral transshipment rarely order from their hub, so the hub's recovery goes unseen. The follow-up experiments in `experiments/` measure this wait and the gain from probe orders on a fourth held-out split, in 14 one-parameter environments and on 20 resampled networks, and compare the probe with a policy that keeps ordering a small share at every store (scaled ordering). A single-hub model of the probe decision goes with them.
+With hidden hub status, stores that are supplied by lateral transshipment rarely order from their hub, so the hub's recovery goes unseen. The follow-up experiments in `experiments/` measure this wait and the gain from probe orders on a fourth held-out split, in 14 one-parameter environments and on 20 resampled networks, and compare the probe with a policy that keeps ordering a small share at every store (reduced ordering). A small instance solved on a belief grid gives the optimal policy as a benchmark. A single-hub model of the probe decision goes with them.
 
 Code identifiers use the working names of the project: the simulator family is `KimNet(N, obs, kfrac)`, stores are "retailers", `obs='full'` means visible hubs and `obs='hidden'` means hub status must be inferred, and the D2P planner is `policy3`.
 
@@ -127,7 +127,7 @@ The evaluation used in the paper is `python verdict/eval_test3.py TAG N OBS KIND
 
 ## Paper tables and figures
 
-The tables and figures of the current paper are listed in `experiments/README.md` and are recomputed by `python experiments/check_tables.py`.
+The tables and figures of the current paper are listed in `experiments/README.md` and are recomputed by `python experiments/check_paper_tables.py`. `check_tables.py` covers the older experiments, now mostly in Online Resource 1.
 
 The table below covers the archive of the third held-out split in `results/`, which `docs/EARLIER_PROTOCOL.md` describes. Item numbers in this table follow the earlier version of the manuscript. Every number can be checked from `results/` without running the simulator. The last column names the code that produced the underlying arrays.
 

@@ -1,0 +1,94 @@
+{
+ "selected": [
+  "HRp0",
+  "Fb0.4"
+ ],
+ "N": 20,
+ "n": 1000,
+ "split": "val",
+ "P2": "A5",
+ "best_probe": "R0",
+ "best_noprobe": "R0",
+ "cells": {
+  "rule": {
+   "wait_ci": [
+    0.022,
+    0.026
+   ],
+   "km_ci": [
+    0.026,
+    0.055
+   ],
+   "reward": 9077.1,
+   "order": 8362.9,
+   "trans": 584.8,
+   "pen": 446.7,
+   "order_down": 359.9,
+   "wait_mean": 0.02,
+   "wait_p90": 0.0,
+   "counted": 23483,
+   "censored": 45,
+   "wait_km52": 0.03
+  },
+  "share_of_order": {
+   "wait_ci": [
+    0.406,
+    0.432
+   ],
+   "km_ci": [
+    0.463,
+    0.492
+   ],
+   "reward": 8985.4,
+   "order": 8388.0,
+   "trans": 596.4,
+   "pen": 470.9,
+   "order_down": 400.2,
+   "wait_mean": 0.42,
+   "wait_p90": 1.0,
+   "counted": 23098,
+   "censored": 469,
+   "wait_km52": 0.48
+  },
+  "share_of_demand": {
+   "wait_ci": [
+    0.411,
+    0.433
+   ],
+   "km_ci": [
+    0.476,
+    0.502
+   ],
+   "reward": 8933.2,
+   "order": 8388.8,
+   "trans": 596.9,
+   "pen": 511.8,
+   "order_down": 396.4,
+   "wait_mean": 0.42,
+   "wait_p90": 1.0,
+   "counted": 23019,
+   "censored": 549,
+   "wait_km52": 0.49
+  },
+  "none": {
+   "wait_ci": [
+    5.855,
+    6.02
+   ],
+   "km_ci": [
+    7.135,
+    7.28
+   ],
+   "reward": 8436.5,
+   "order": 8262.8,
+   "trans": 829.6,
+   "pen": 658.1,
+   "order_down": 379.4,
+   "wait_mean": 5.93,
+   "wait_p90": 12.0,
+   "counted": 17742,
+   "censored": 6330,
+   "wait_km52": 7.21
+  }
+ }
+}

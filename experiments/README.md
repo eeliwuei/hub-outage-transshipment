@@ -1,9 +1,9 @@
 # Follow-up experiments: suspended ordering and probe orders
 
-This folder holds the single-hub model, the result files and the per episode arrays behind Sections 4 and 7 of the paper. `check_tables.py` recomputes the reported figures from these files and needs only NumPy:
+This folder holds the single-hub model, the small instance, the result files and the per episode arrays behind Sections 4, 5 and 7 of the paper. `check_paper_tables.py` recomputes the tables of the paper from these files and needs only NumPy:
 
 ```sh
-python experiments/check_tables.py
+python experiments/check_paper_tables.py
 ```
 
 ## Content
@@ -19,32 +19,34 @@ python experiments/check_tables.py
 | `priced/` | Planner tables of the hub resumption policy, tuned from initial thresholds 0.8 (`A8`) and 0.5 (`A5`). Test arrays are `test4/arrays/*_priced_*`, where `P1` is the model-based probe on the tables of the first refit. |
 | `noship/` | Refits of the planner without lateral shipments (freight multiplied by 1,000), with (`Rp`) and without (`Rn`) the probe, two seeds, with test rewards and waits. |
 | `scaled_ordering/` | Scaled ordering in the original networks: no dedicated probe, every store on a suspected hub keeps ordering a tuned share of its open-hub order. Six fits per network (`H` from the best fit without the probe, `HR*` and `HV*` from the other fits without it, `Hn` from the first pair at 20 stores, `HVp1` and `HRp0` from the best fit with it). The tuned share is `rho` in the stored `probe` entry. `sel_orig_*.json` holds the training scores of the six fits and of 18 fixed-share candidates (`G`, then `n`, `c` or `b` for the tables of the best fit without the probe, the first fit with it or the best fit with it, then the share) and the selected policy. `stats_scaled_*.json` holds the contrasts on the fourth split and `added_units.txt` the units each rule adds. Test arrays are `test4/arrays/*_hybrid*.npz`. In each environment and topology folder, `cma_*_H` is the fit there, `scaled_ordering.json` the selection and result, and `scaled_ordering.npz` the per episode rewards. |
+| `share_of_demand/` | The share-of-demand rule in the original networks: selected planner tables and the training scores of its 18 candidates (`sel_floor_*.json`, names as for `sel_orig_*.json` with `F` for `G`). In each environment and topology folder, `share_of_demand.*` holds the selection among fixed shares and the result. `cma_*_FL` and `share_of_demand_fit.*` add a full fit where one was run. `zero_orders.json` counts how often the open-hub order is zero when the trigger fires. |
+| `small_instance/` | The small instance of Section 5, solved on a belief grid, with stored output. The environment variable `PEN` sets the lost-sales penalty. |
 | `sweeps/` | Training scores of the hub resumption threshold and of the untuned share, and the log of the runs behind `test4/arrays/*_ext_*`. |
 | `rollout/` | Rewards of the rollout policy on the first 400 test episodes at 10 stores. |
-| `figures/` | Figures 1 and 2 of the paper. |
+| `figures/` | Figure 1 of the paper with its script `fig1.py`, and Figure S1 of Online Resource 1 (`Fig2.pdf`). |
 | `scripts/` | The scripts as they were run. See below. |
 
 Names of the environments: `rec005`, `rec020`, `rec030` set the recovery probability, `hub1`, `hub2`, `hub10` the number of stores per hub, `cost5`, `cost20` the order cost, `loss2`, `loss4` the multiplier on the supply loss spread, `fr05`, `fr2`, `fr4` the multiplier on the lateral freight rate. `base` is the unchanged environment.
 
 ## Paper items
 
-Table and figure numbers with an S are in Online Resource 1.
+`python experiments/check_paper_tables.py` recomputes Tables 2 to 6 of the paper and Table S5 from the stored files. `check_tables.py` covers the older experiments, now mostly in Online Resource 1. Neither script covers the CVaR columns, the numerical upper estimates or the shipment-heuristic check.
 
 | item | files |
 |---|---|
-| Tables 1 and 2, single-hub model | `single_hub_model/probe_dp.py`, `single_hub_model/model_versions.py` |
-| Table 3 and Table S1, waiting times and the archived planner | `mechanism/exp3_*.json`, `mechanism/exp3c_*.json`, `mechanism/wait_exp34_*.json` |
-| Table 4, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
-| Tables 5 and 6, Figure 1, environments | `environments/*/exp1.json`, `environments/*/arrays.npz`, `environments/*/scaled_ordering.*` |
-| Table 7, Figure S1 and Table S8, topologies | `topologies/*/exp_test4.json`, `topologies/*/b6_tune.json`, `topologies/*/scaled_ordering.*` |
-| Table 8 and Table S2, held-out comparison | `test4/arrays/` |
-| Table S3, repeated refits | `refits/`, `test4/arrays/`, `test4/json/stats_exp34.json` |
-| Table 9 and Table S9, ways of testing a suspected hub | `scaled_ordering/`, `test4/arrays/*_hybrid*.npz`, `*_ext_*`, `*_priced_*`, `test4/json/stats_review.json` |
-| Table 10, waits with censoring | `mechanism/wait_exp34_*.json`, `mechanism/wait_scaled_*.json` |
-| Table S4, model versions against the simulation | `single_hub_model/out_versions.json` |
-| Table S5, wrong filter | `test4/arrays/*_ext_mis*` |
-| Table S6, list of experiments and fitting budgets | this file |
-| Table S7, benchmark gaps | upper benchmarks in `../results/context-v5-complete.json`, policy means from `test4/arrays/` |
+| Table 1, one hub with several stores | `single_hub_model/hub_structure.py`, output `out_structure.json` |
+| Table 2 and Online Resource 1 Section S3, exact instance | `small_instance/small_exact.py` (needs PyTorch and a GPU, under a minute per case), stored output `results*.jsonl.txt` |
+| Table 3, ways of ordering from a suspected hub | `test4/arrays/`, `scaled_ordering/`, `share_of_demand/` |
+| Table 4 and Figure 1, environments | `environments/*/scaled_ordering.*`, `environments/*/share_of_demand*` |
+| Table 5 and the per-topology table | `topologies/*/scaled_ordering.*`, `topologies/*/share_of_demand.*`, `topologies/*/b6_tune.json` |
+| Table 6, waits with intervals | `mechanism/wait_ci_*.json` |
+| Table 7, no lateral shipments | `noship/`, `mechanism/exp3c_*.json` |
+| Online Resource 1: trigger | `sweeps/trigger_N10.json` |
+| Online Resource 1: fits and repeated refits | `scaled_ordering/`, `refits/`, `test4/json/` |
+| Online Resource 1: all policies, archived planner, wrong filter | `test4/arrays/`, `mechanism/exp3_*.json`, `test4/arrays/*_ext_mis*` |
+| Online Resource 1: earlier single-hub model and predictions | `single_hub_model/probe_dp.py`, `model_versions.py`, `out_versions.json` |
+
+The paper calls scaled ordering the share-of-order rule. The share-of-demand rule is `form = floor` in the code. `scripts/sel_floor.py` selects its share, `scripts/floor_fit.sh` and `sel_floorfit.py` fit it in full at several hub sizes, `scripts/gaps.py` counts how often the open-hub order is zero, `scripts/tau_sweep.py` varies the trigger and `scripts/wait_ci.py` gives the intervals of the waits.
 
 Material moved out of the paper: `../docs/EARLIER_PROTOCOL.md` (earlier comparison set, criteria and transport study) and `../docs/REWARD_ACCOUNTS.md` (reward components of the planner against the tuned pooling rule).
 

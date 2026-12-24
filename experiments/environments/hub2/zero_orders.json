@@ -1,0 +1,14 @@
+{
+ "policy": "n_0.8",
+ "episodes": 1000,
+ "scored": {
+  "store_zero": 0.9486752891417858,
+  "all_stores_zero": 0.9251539008328751,
+  "hub_periods": 372805
+ },
+ "all": {
+  "store_zero": 0.9493165954324412,
+  "all_stores_zero": 0.925851606340947,
+  "hub_periods": 433563
+ }
+}

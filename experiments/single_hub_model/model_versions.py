@@ -31,8 +31,8 @@ def solve(n=5, mu=35, c=10, h=0.03, r=0.10, w=9.0, beta=0.99, f=4.0, version='sa
                 myopic=a / (a + b), full_max=float(full.max()), resume_opt=resume(full.max()), resume_myopic=resume(a / (a + b)), wait_before_probe=k if probe and k < 500 else None)
 def pair(kw):
     A = solve(probe=True, **kw); B = solve(probe=False, **kw); return dict(kw=kw, gain=A['V'] - B['V'], region=A['region'], contiguous=A['contiguous'], myopic=A['myopic'], wait_before_probe=A['wait_before_probe'], resume_opt=B['resume_opt'], resume_myopic=B['resume_myopic'], full_max_noprobe=B['full_max'])
-def rank(v):
-    v = np.round(np.asarray(v, float), 6); return np.array([(v < x).sum() + ((v == x).sum() + 1) / 2 for x in v])
+def rank(v):   # gains below 0.001 are solver residue and count as zero
+    v = np.asarray(v, float); v = np.where(np.abs(v) < 1e-3, 0.0, np.round(v, 6)); return np.array([(v < x).sum() + ((v == x).sum() + 1) / 2 for x in v])
 if __name__ == '__main__':
     J = []
     for v in ('none', 'same', 'ahead'):

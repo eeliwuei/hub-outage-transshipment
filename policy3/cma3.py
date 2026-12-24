@@ -14,7 +14,7 @@ kn = list(z['knots']) if 'knots' in z.files and len(z['knots']) else None
 kit = Kit(N, lump, knots=kn); p0 = json.loads(a.probe) if a.probe else None
 G = kit.G; r = np.repeat(kit.ex.r, kit.nc); m = np.repeat(kit.ex.m, kit.nc); g = np.arange(kit.Y)
 dim = 10 + (2 if p0 else 0)
-CTM0 = float(z['ctm']) if p0 and p0.get('form') == 'scaled' and 'ctm' in z.files else 1.0   # scaled ordering keeps the transport multiplier of its start; the other fits start at 1
+CTM0 = float(z['ctm']) if p0 and p0.get('form') in ('scaled', 'floor') and 'ctm' in z.files else 1.0   # reduced ordering keeps the transport multiplier of its start; the other fits start at 1
 
 
 def build(x):
