@@ -182,4 +182,4 @@ networks with lateral transshipment. Manuscript.
 
 ## Contact
 
-Corresponding authors: Wei Liu (liuwei1108@deepfarm.net) and Seojin Jang (seojinygud@deepfarm.net).
+Corresponding author: Seojin Jang (seojinygud@deepfarm.net). Chunjie Yan and Wei Liu contributed equally.
