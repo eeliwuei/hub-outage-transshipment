@@ -48,8 +48,8 @@ T = T_WARM + T_SCORE
 SIZE_LO, SIZE_HI = 0.5, 2.0                     # size factors s_i log-uniform on [0.5, 2]
 # ---- optional environment variant (variant.json in the repository root); without the file this is the base environment.
 # Keys: rec (recovery probability), cost (order cost), freight (multiplier on the lateral freight rate),
-# hubsize (stores per hub), loss_sd (multiplier on the supply-loss sd range), topo (k > 0 draws another network),
-# pen (lost-sales penalty), pod (1: payment on delivery, an order to a closed hub costs nothing; build the planner with POD=1).
+# hubsize (average stores per hub; k-means assigns the stores, so hubs differ in size), loss_sd (multiplier on the supply-loss sd range), topo (k > 0 draws another network),
+# pen (lost-sales penalty), pod (1: fee waiver, an order to a closed hub is not charged, an order to an operating hub is paid in full; build the planner with POD=1).
 HUBSIZE = 5
 VARIANT = {}
 _vf = os.path.join(HERE, '..', 'variant.json')

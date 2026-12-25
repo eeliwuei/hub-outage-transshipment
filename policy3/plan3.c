@@ -105,7 +105,7 @@ i64 plan(int B, int N, int nE, int Y, int NG, const int *gidx, const int *I, con
       double *Ki = Ka + (i64)i * Y, *Ui = Ub + (i64)i * Y, *vi = bv + (i64)i * Y; int *ii = bi + (i64)i * Y;
       
 #ifdef POD
-      const double oc = ORDCOST * pup;   /* payment on delivery: a closed hub charges nothing */
+      const double oc = ORDCOST * pup;   /* fee waiver: an order to a closed hub is not charged */
 #else
       const double oc = ORDCOST;
 #endif
