@@ -24,7 +24,7 @@ U = 52.
 def case(name, n=5, h=.03, r=.1, c=10., f=None, rec=True, u=U, sd=1.):
     if f is None: a, b = (u - c) * MU, c * MU
     else: a, b = f * MU, (c if rec else u - f) * MU
-    P = loss_pmf(sdmult=sd); A = solve(n, a, b, [n], 0, c, h, r, P=P); K = solve(n, a, b, range(1, n + 1), 0, c, h, r, P=P); S = solve(n, a, b, range(1, n + 1), 1, c, h, r, P=P); N = solve(n, a, b, [n], 1, c, h, r, P=P)
+    P = loss_pmf(sdmult=sd); A = solve(n, a, b, [n], 0, c, h, r, P=P, w=c - 1); K = solve(n, a, b, range(1, n + 1), 0, c, h, r, P=P, w=c - 1); S = solve(n, a, b, range(1, n + 1), 1, c, h, r, P=P, w=c - 1); N = solve(n, a, b, [n], 1, c, h, r, P=P, w=c - 1)
     th = a / (a + b); mh = (1 - h) * a - h * b; pb = h / (h + r); bar = (a + .99 * n * mh) / (a + b + .99 * n * mh); lk = K[1]; x = 1 - r; myo = 0
     cur = 'never' if th <= pb else (0 if th >= 1 - r else math.ceil(math.log((1 - r - pb) / (th - pb)) / -math.log(1 - h - r)))
     ls = S[1]; i = int(round((1 - r) * (G - 1))); j = i if ls[i] == -1 else (np.nonzero(ls == -1)[0][len(np.nonzero(ls == -1)[0]) // 2] if (ls == -1).any() else None)
